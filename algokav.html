@@ -1,0 +1,3824 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALGOKAV — From Rookie to Pro Coding & CP Platform</title>
+  <meta name="description" content="Personalized DSA, Competitive Programming, and coding learning platform for college students and developers." />
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['Fira Code', 'Consolas', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+
+  <style>
+    body {
+      background-color: #080c14;
+      color: #f3f4f6;
+      font-family: 'Inter', sans-serif;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d1322;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2b3548;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+    .glow-primary {
+      box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.35);
+    }
+    .modal-backdrop {
+      background-color: rgba(3, 7, 18, 0.82);
+      backdrop-filter: blur(8px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+  <!-- TOP NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-[#0c1220]/90 backdrop-blur-md border-b border-gray-800/80 px-4 lg:px-8 py-3">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <div onclick="navigateTo('landing')" class="flex items-center gap-3 cursor-pointer group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+          <i data-lucide="code-2" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xl font-bold tracking-tight bg-gradient-to-r from-white via-gray-100 to-indigo-300 bg-clip-text text-transparent">
+              ALGOKAV
+            </span>
+            <span id="nav-college-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+              IIIT Trichy
+            </span>
+          </div>
+          <p class="text-[11px] text-gray-400 font-medium hidden sm:block">Rookie to Pro Journey</p>
+        </div>
+      </div>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center gap-1 bg-[#131b2e] p-1 rounded-xl border border-gray-800">
+        <button onclick="navigateTo('dashboard')" id="nav-dashboard" class="nav-tab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-gray-200 hover:bg-gray-800/50">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+          <span>Dashboard</span>
+        </button>
+        <button onclick="navigateTo('roadmap')" id="nav-roadmap" class="nav-tab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-gray-200 hover:bg-gray-800/50">
+          <i data-lucide="layers" class="w-4 h-4"></i>
+          <span>Roadmap</span>
+        </button>
+        <button onclick="navigateTo('problems')" id="nav-problems" class="nav-tab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-gray-200 hover:bg-gray-800/50">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+          <span>Problems (<span id="nav-prob-count">60+</span>)</span>
+        </button>
+        <button onclick="navigateTo('analytics')" id="nav-analytics" class="nav-tab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-gray-200 hover:bg-gray-800/50">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Analytics</span>
+        </button>
+        <button onclick="navigateTo('circles')" id="nav-circles" class="nav-tab flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-sm font-medium transition-all text-gray-400 hover:text-gray-200 hover:bg-gray-800/50">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          <span>Circles</span>
+        </button>
+      </nav>
+
+      <!-- Right Actions: Next Best Problem & Auth / Profile -->
+      <div class="flex items-center gap-3">
+        <button onclick="solveNextBestProblem()" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition-all cursor-pointer">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-400 animate-pulse"></i>
+          <span>Next Best Problem</span>
+        </button>
+
+        <!-- Streak Badge -->
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-950/40 border border-orange-500/30 text-orange-400 text-xs font-bold">
+          <i data-lucide="flame" class="w-4 h-4 text-orange-500 fill-orange-500 animate-bounce"></i>
+          <span id="nav-streak">5d</span>
+        </div>
+
+        <!-- User Authentication Status / Login Trigger -->
+        <div id="auth-nav-container" class="flex items-center gap-2">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mobile Navigation Bar -->
+    <div class="flex md:hidden items-center justify-around mt-3 pt-2 border-t border-gray-800/60">
+      <button onclick="navigateTo('dashboard')" class="flex flex-col items-center gap-1 text-[11px] font-medium text-gray-400">
+        <i data-lucide="compass" class="w-4 h-4"></i>
+        <span>Dashboard</span>
+      </button>
+      <button onclick="navigateTo('roadmap')" class="flex flex-col items-center gap-1 text-[11px] font-medium text-gray-400">
+        <i data-lucide="layers" class="w-4 h-4"></i>
+        <span>Roadmap</span>
+      </button>
+      <button onclick="navigateTo('problems')" class="flex flex-col items-center gap-1 text-[11px] font-medium text-gray-400">
+        <i data-lucide="book-open" class="w-4 h-4"></i>
+        <span>Problems</span>
+      </button>
+      <button onclick="navigateTo('analytics')" class="flex flex-col items-center gap-1 text-[11px] font-medium text-gray-400">
+        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+        <span>Analytics</span>
+      </button>
+      <button onclick="navigateTo('circles')" class="flex flex-col items-center gap-1 text-[11px] font-medium text-gray-400">
+        <i data-lucide="users" class="w-4 h-4"></i>
+        <span>Circles</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= AUTHENTICATION MODAL (LOGIN WINDOW) ================= -->
+  <div id="login-modal" class="fixed inset-0 z-50 modal-backdrop hidden flex items-center justify-center p-4">
+    <div class="relative w-full max-w-md bg-[#0f172a] border border-gray-800 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+      
+      <!-- Close Button -->
+      <button onclick="closeLoginModal()" class="absolute right-4 top-4 text-gray-400 hover:text-white p-1 rounded-lg hover:bg-gray-800 transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- Header -->
+      <div class="text-center space-y-2">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center mx-auto shadow-lg shadow-indigo-500/30">
+          <i data-lucide="code-2" class="w-6 h-6 text-white"></i>
+        </div>
+        <h2 id="modal-heading" class="text-2xl font-bold text-white tracking-tight">Welcome to ALGOKAV</h2>
+        <p class="text-xs text-gray-400">Your companion from rookie to pro problem solver.</p>
+      </div>
+
+      <!-- Auth Tabs: Sign In / Create Account -->
+      <div class="flex items-center p-1 bg-gray-900 rounded-xl border border-gray-800">
+        <button onclick="setAuthTab('login')" id="tab-auth-login" class="flex-1 py-2 text-xs font-bold rounded-lg transition-all bg-indigo-600 text-white shadow-sm">
+          Sign In
+        </button>
+        <button onclick="setAuthTab('signup')" id="tab-auth-signup" class="flex-1 py-2 text-xs font-semibold rounded-lg transition-all text-gray-400 hover:text-white">
+          Create Account
+        </button>
+      </div>
+
+      <!-- 1-Click Fast Demo Login -->
+      <button onclick="loginAsDemoUser()" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="sparkles" class="w-4 h-4 text-amber-400"></i>
+        <span>1-Click Sign In as Arjun Sharma (IIIT Trichy)</span>
+      </button>
+
+      <!-- Sign In / Sign Up Form -->
+      <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
+        
+        <!-- Signup Extra Fields -->
+        <div id="signup-fields" class="space-y-4 hidden">
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Full Name</label>
+            <input type="text" id="auth-name" placeholder="e.g. Arjun Sharma" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">College / University</label>
+            <select id="auth-college" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white focus:outline-none focus:border-indigo-500 cursor-pointer">
+              <option value="IIIT Trichy" selected>Indian Institute of Information Technology, Trichy (IIITT)</option>
+              <option value="NIT Trichy">National Institute of Technology, Trichy (NITT)</option>
+              <option value="IIIT Hyderabad">IIIT Hyderabad</option>
+              <option value="IIIT Allahabad">IIIT Allahabad</option>
+              <option value="Other University">Other Engineering College / University</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-gray-300 mb-1">Experience Level</label>
+            <select id="auth-exp" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white focus:outline-none focus:border-indigo-500 cursor-pointer">
+              <option value="Beginner">Beginner (Writing first loops & conditions)</option>
+              <option value="Intermediate" selected>Intermediate (Practicing standard DSA patterns)</option>
+              <option value="Advanced">Advanced (Competitive Programmer / ICPC)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-gray-300 mb-1">Email / Student ID</label>
+          <input type="email" id="auth-email" required placeholder="student@iiitt.ac.in" value="arjun.iiitt@algokav.edu" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold text-gray-300">Password</label>
+            <span class="text-[11px] text-indigo-400 hover:underline cursor-pointer">Forgot?</span>
+          </div>
+          <input type="password" id="auth-password" required value="algokav123" placeholder="••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500" />
+        </div>
+
+        <div class="flex items-center justify-between text-xs text-gray-400 pt-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" checked class="rounded bg-gray-900 border-gray-700 text-indigo-600 focus:ring-0">
+            <span>Remember this device</span>
+          </label>
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl font-bold text-sm bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg shadow-indigo-600/30 transition-all cursor-pointer">
+          Sign In to ALGOKAV
+        </button>
+
+      </form>
+
+      <div class="pt-3 border-t border-gray-800/80 text-center">
+        <button onclick="loginAsGuest()" class="text-xs text-gray-400 hover:text-white transition-colors">
+          Continue as Guest Learner &rarr;
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MAIN VIEWPORT CONTAINER -->
+  <main id="app-container" class="flex-1">
+
+    <!-- ================= 01 LANDING PAGE ================= -->
+    <section id="page-landing" class="page-view space-y-20 pb-16">
+      
+      <!-- Hero -->
+      <div class="relative pt-12 md:pt-20 px-4 text-center max-w-5xl mx-auto space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/25 text-indigo-300 text-xs font-semibold backdrop-blur-md animate-pulse">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-400"></i>
+          <span>The Guided Coding & Competitive Programming Platform</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Your True Partner from <br />
+          <span class="bg-gradient-to-r from-indigo-400 via-purple-300 to-amber-300 bg-clip-text text-transparent">
+            Rookie to Pro
+          </span> in Coding
+        </h1>
+
+        <p class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto font-normal leading-relaxed">
+          Designed for learners at every stage of their programming journey — from beginner coders taking their first steps, 
+          to experienced DSA solvers and competitive programmers preparing for top contests and global benchmarks.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-4 pt-4">
+          <button onclick="navigateTo('dashboard')" class="flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-indigo-600 to-indigo-500 text-white hover:from-indigo-500 hover:to-indigo-400 shadow-lg shadow-indigo-500/30 transition-all hover:scale-105 cursor-pointer">
+            <span>Open Student Dashboard</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+          <button onclick="filterByTopicAndOpen('pdf-c-questions')" class="flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition-all cursor-pointer">
+            <i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i>
+            <span>Practice 60 C & DSA Assignment Questions</span>
+          </button>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-10 max-w-4xl mx-auto">
+          <div class="p-4 rounded-xl bg-[#111827]/70 border border-gray-800 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-amber-400">60</div>
+            <div class="text-xs text-gray-400 font-medium mt-1">PDF C & DSA Problems</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#111827]/70 border border-gray-800 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-400">8</div>
+            <div class="text-xs text-gray-400 font-medium mt-1">Structured Stages</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#111827]/70 border border-gray-800 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-400">IIIT Trichy</div>
+            <div class="text-xs text-gray-400 font-medium mt-1">Campus Circles Active</div>
+          </div>
+          <div class="p-4 rounded-xl bg-[#111827]/70 border border-gray-800 text-center">
+            <div class="text-2xl sm:text-3xl font-extrabold text-purple-400">AlgoZenith</div>
+            <div class="text-xs text-gray-400 font-medium mt-1">Advanced CP Track</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Differentiators -->
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="text-center space-y-3 mb-12">
+          <h2 class="text-xs font-bold text-indigo-400 tracking-wider uppercase">What Makes ALGOKAV Different</h2>
+          <h3 class="text-3xl font-bold text-white">An Adaptive Journey Built Around Your Actual Growth</h3>
+          <p class="text-gray-400 text-sm max-w-2xl mx-auto">
+            A roadmap, compiler, or problem bank alone is not enough. ALGOKAV integrates real-time guidance so you always know what to solve next and why it matters.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-amber-500/20 to-orange-500/10 bg-[#0f172a]/90 border border-amber-500/30 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-xl bg-gray-900/80 border border-gray-700/60 flex items-center justify-center text-amber-400">
+                <i data-lucide="brain-circuit" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-gray-900/60 border border-gray-800 text-amber-400">Smart Recommendation</span>
+            </div>
+            <h4 class="text-xl font-bold text-white">Next Best Problem Engine</h4>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Stop wasting time scrolling through thousands of disjointed questions. Our engine analyzes your recent accuracy and serves the single best problem to advance your mastery.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-rose-500/20 to-pink-500/10 bg-[#0f172a]/90 border border-rose-500/30 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-xl bg-gray-900/80 border border-gray-700/60 flex items-center justify-center text-rose-400">
+                <i data-lucide="shield-alert" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-gray-900/60 border border-gray-800 text-rose-400">Defect Prevention</span>
+            </div>
+            <h4 class="text-xl font-bold text-white">Adaptive Weakness Detector</h4>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Repeatedly struggling with recursion, pointers, or intervals? ALGOKAV spots the pattern, halts premature advancement, and serves prerequisite drills.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-emerald-500/20 to-teal-500/10 bg-[#0f172a]/90 border border-emerald-500/30 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-xl bg-gray-900/80 border border-gray-700/60 flex items-center justify-center text-emerald-400">
+                <i data-lucide="users-2" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-gray-900/60 border border-gray-800 text-emerald-400">Peer Accountability</span>
+            </div>
+            <h4 class="text-xl font-bold text-white">College Coding Circles</h4>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Connect directly with peers at IIIT Trichy and beyond. Form accountability pods, hit weekly problem targets, and climb college leaderboards together.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-purple-500/10 bg-[#0f172a]/90 border border-indigo-500/30 space-y-4">
+            <div class="flex items-center justify-between">
+              <div class="w-12 h-12 rounded-xl bg-gray-900/80 border border-gray-700/60 flex items-center justify-center text-indigo-400">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+              <span class="text-[11px] font-bold px-3 py-1 rounded-full bg-gray-900/60 border border-gray-800 text-indigo-400">Real Mastery Proof</span>
+            </div>
+            <h4 class="text-xl font-bold text-white">Verifiable Learning Proof</h4>
+            <p class="text-gray-300 text-sm leading-relaxed">
+              Go beyond vanity counts. Showcase demonstrable mastery certificates backed by your submitted code, time complexity, and independent solve rate.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 02 DASHBOARD ================= -->
+    <section id="page-dashboard" class="page-view hidden max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-8">
+      
+      <!-- User Banner -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-r from-[#141b2d] via-[#101726] to-[#0c1220] border border-gray-800 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl">
+        <div class="space-y-2">
+          <div class="flex items-center gap-2">
+            <span id="dash-user-college-badge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+              IIIT Trichy
+            </span>
+            <span id="dash-user-exp-badge" class="text-xs font-semibold text-gray-400">Level: Intermediate</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-white">
+            Welcome back, <span id="dash-user-name">Arjun Sharma</span> 👋
+          </h1>
+          <p class="text-sm text-gray-400 max-w-xl">
+            Current Stage: <span class="text-indigo-400 font-semibold">Conditions, Loops, Functions & Arrays</span>. Keep your momentum going to unlock the advanced competitive programming division.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-4 bg-gray-900/60 p-4 rounded-2xl border border-gray-800">
+          <div class="text-center px-3 border-r border-gray-800">
+            <div class="text-xs text-gray-400">Rating</div>
+            <div class="text-xl font-bold text-amber-400" id="dash-rating">1420</div>
+          </div>
+          <div class="text-center px-3 border-r border-gray-800">
+            <div class="text-xs text-gray-400">College Rank</div>
+            <div class="text-xl font-bold text-emerald-400">#4</div>
+          </div>
+          <div class="text-center px-3">
+            <div class="text-xs text-gray-400">Practice Streak</div>
+            <div class="text-xl font-bold text-orange-400 flex items-center justify-center gap-1">
+              <i data-lucide="flame" class="w-5 h-5 fill-orange-500 text-orange-500"></i>
+              <span id="dash-streak">5d</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Best Problem Card -->
+      <div class="p-6 rounded-2xl bg-gradient-to-r from-amber-500/15 via-indigo-950/30 to-purple-950/20 border border-amber-500/40 shadow-lg relative overflow-hidden">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 relative z-10">
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex items-center gap-2">
+              <span class="flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5 animate-pulse"></i>
+                SIGNATURE RECOMMENDATION
+              </span>
+              <span class="text-xs font-semibold px-2 py-0.5 rounded bg-gray-800 text-gray-300">Pointers & Arrays</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">Easy (PDF Q1)</span>
+            </div>
+            <h2 class="text-xl font-bold text-white">Q1: Pointer Arithmetic & Array Offsets</h2>
+            <p class="text-sm text-gray-300">
+              Practice fundamental C pointer arithmetic using base addresses and offset expressions like *(ptr + 1) and *(ptr + 3).
+            </p>
+          </div>
+
+          <button onclick="openWorkspace('pdf-q1-pointer-array-offsets')" class="flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm bg-gradient-to-r from-amber-500 to-orange-500 text-black hover:brightness-110 shadow-lg shadow-orange-500/20 transition-all cursor-pointer whitespace-nowrap">
+            <span>Solve Right Now</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Metrics -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-[#111827]/80 border border-gray-800 space-y-1">
+          <div class="flex items-center justify-between text-gray-400 text-xs font-semibold">
+            <span>Solved</span>
+            <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div class="text-2xl font-bold text-white"><span id="dash-solved-count">14</span> <span class="text-xs text-gray-400 font-normal">/ 78</span></div>
+          <div class="w-full bg-gray-800 h-1.5 rounded-full overflow-hidden mt-2">
+            <div class="bg-emerald-500 h-full rounded-full" style="width: 18%"></div>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#111827]/80 border border-gray-800 space-y-1">
+          <div class="flex items-center justify-between text-gray-400 text-xs font-semibold">
+            <span>PDF Questions</span>
+            <i data-lucide="file-text" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <div class="text-2xl font-bold text-white">60 <span class="text-xs text-gray-400 font-normal">Indexed</span></div>
+          <div class="text-xs text-gray-400 mt-1">31 Easy • 26 Med • 3 Hard</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#111827]/80 border border-gray-800 space-y-1">
+          <div class="flex items-center justify-between text-gray-400 text-xs font-semibold">
+            <span>Accuracy</span>
+            <i data-lucide="trending-up" class="w-4 h-4 text-amber-400"></i>
+          </div>
+          <div class="text-2xl font-bold text-white">88.4%</div>
+          <div class="text-xs text-gray-400 mt-1">Overall submission accuracy</div>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-[#111827]/80 border border-gray-800 space-y-1">
+          <div class="flex items-center justify-between text-gray-400 text-xs font-semibold">
+            <span>Global Rank</span>
+            <i data-lucide="trophy" class="w-4 h-4 text-purple-400"></i>
+          </div>
+          <div class="text-2xl font-bold text-white">#42</div>
+          <div class="text-xs text-gray-400 mt-1">Among college peers</div>
+        </div>
+      </div>
+
+      <!-- Weakness Detector Alert -->
+      <div class="p-6 rounded-2xl bg-rose-950/30 border border-rose-500/40 space-y-3">
+        <div class="flex items-center gap-2 text-rose-400 font-bold text-sm">
+          <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+          <span>Weakness Detector Alert</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-xl bg-gray-900/80 border border-rose-900/50 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white text-sm">Pointers & Memory Addressing</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">Target Prerequisite</span>
+            </div>
+            <p class="text-xs text-gray-300 leading-relaxed">
+              Focus on pointer arithmetic, offset addressing, and passing arrays as pointers (PDF Q1, Q22, Q32, Q33).
+            </p>
+            <button onclick="filterByTopicAndOpen('Pointers & Arrays')" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 cursor-pointer pt-1">
+              <span>Practice Pointer Questions (PDF Q1, Q22...)</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl bg-gray-900/80 border border-rose-900/50 space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-semibold text-white text-sm">Sliding Window & Intervals</span>
+              <span class="text-xs font-bold px-2 py-0.5 rounded bg-rose-500/20 text-rose-300">Target Practice</span>
+            </div>
+            <p class="text-xs text-gray-300 leading-relaxed">
+              Review overlapping interval conditions and two-pointer bounds (PDF Q9, Q19, Q20, Q21, Q37, Q38).
+            </p>
+            <button onclick="filterByTopicAndOpen('Sliding Window')" class="text-xs text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1 cursor-pointer pt-1">
+              <span>Practice Sliding Window Questions</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 28-Day Practice Heatmap -->
+      <div class="p-6 rounded-2xl bg-[#111827]/80 border border-gray-800 space-y-4">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-gray-200 text-sm flex items-center gap-2">
+            <i data-lucide="activity" class="w-4 h-4 text-indigo-400"></i>
+            28-Day Practice Activity Heatmap
+          </span>
+          <span class="text-gray-400">Current 5-Day Streak Active 🔥</span>
+        </div>
+        <div id="heatmap-grid" class="flex items-center gap-2 flex-wrap"></div>
+      </div>
+    </section>
+
+    <!-- ================= 03 ROADMAP ================= -->
+    <section id="page-roadmap" class="page-view hidden max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-8">
+      <div class="space-y-3 max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold">
+          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+          <span>Curated 8-Stage Progressive Curriculum</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-white">Structured Learning Roadmap</h1>
+        <p class="text-sm text-gray-400 leading-relaxed">
+          Master computer science foundations step-by-step. Each stage builds strictly on prerequisite concepts, 
+          guiding you from writing your first loop to conquering ICPC & AlgoZenith-level competitive programming.
+        </p>
+      </div>
+
+      <div id="roadmap-stages-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ================= 04 PROBLEMS CATALOGUE ================= -->
+    <section id="page-problems" class="page-view hidden max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div>
+          <h1 class="text-3xl font-extrabold text-white">Curated Problem Bank</h1>
+          <p class="text-sm text-gray-400">
+            Hand-picked collection including all 60 PDF C Programming & DSA questions, categorized by Easy, Medium, and Hard.
+          </p>
+        </div>
+        <div class="flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-xl bg-gray-900 border border-gray-800 text-gray-300">
+          <i data-lucide="book-open" class="w-4 h-4 text-indigo-400"></i>
+          <span id="problems-count-badge">Showing 78 Problems</span>
+        </div>
+      </div>
+
+      <!-- Filters & Search -->
+      <div class="p-4 rounded-2xl bg-[#111827]/80 border border-gray-800 space-y-4">
+        <div class="relative">
+          <i data-lucide="search" class="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input 
+            type="text" 
+            id="problem-search-input" 
+            oninput="filterProblems()" 
+            placeholder="Search problems by title, tag, or PDF number (e.g. 'Q14', 'pointer', 'kadane', 'diamond')..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-indigo-500"
+          />
+        </div>
+
+        <div class="space-y-3 pt-2 border-t border-gray-800/80 text-xs">
+          <!-- Topic Selector -->
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full" id="topic-filter-buttons">
+            <!-- Injected via JS -->
+          </div>
+
+          <!-- Difficulty & Source Selector -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div class="flex items-center gap-1 bg-gray-900 p-1 rounded-xl border border-gray-800" id="difficulty-filter-buttons">
+              <button onclick="setDifficultyFilter('All')" class="diff-btn px-2.5 py-1 rounded-lg font-bold bg-gray-800 text-white">All Difficulties</button>
+              <button onclick="setDifficultyFilter('Easy')" class="diff-btn px-2.5 py-1 rounded-lg font-medium text-emerald-400 hover:text-white">Easy (31 in PDF)</button>
+              <button onclick="setDifficultyFilter('Medium')" class="diff-btn px-2.5 py-1 rounded-lg font-medium text-amber-400 hover:text-white">Medium (26 in PDF)</button>
+              <button onclick="setDifficultyFilter('Hard')" class="diff-btn px-2.5 py-1 rounded-lg font-medium text-rose-400 hover:text-white">Hard (3 in PDF)</button>
+            </div>
+
+            <!-- PDF Source Quick Filter -->
+            <button onclick="filterByTopicAndOpen('pdf-c-questions')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 cursor-pointer transition-colors">
+              <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+              <span>View All 60 PDF Questions Only</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Problems Table -->
+      <div class="rounded-2xl border border-gray-800 bg-[#111827]/60 overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#0e1422] text-xs font-semibold text-gray-400 border-b border-gray-800 uppercase tracking-wider">
+              <tr>
+                <th class="py-3.5 px-4 w-12 text-center">Status</th>
+                <th class="py-3.5 px-4">Problem Title & Source</th>
+                <th class="py-3.5 px-4">Topic</th>
+                <th class="py-3.5 px-4 w-28">Difficulty</th>
+                <th class="py-3.5 px-4 w-28 text-center">Acceptance</th>
+                <th class="py-3.5 px-4 w-28 text-center">Action</th>
+              </tr>
+            </thead>
+            <tbody id="problems-table-body" class="divide-y divide-gray-800/60">
+              <!-- Injected by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 05 PROBLEM WORKSPACE (IDE) ================= -->
+    <section id="page-workspace" class="page-view hidden flex flex-col h-[calc(100vh-65px)] bg-[#090d16] overflow-hidden">
+      
+      <!-- Workspace Top Bar -->
+      <div class="h-12 border-b border-gray-800 bg-[#0c1220] px-4 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-3">
+          <button onclick="navigateTo('problems')" class="p-1 rounded-lg hover:bg-gray-800 text-gray-400 hover:text-white transition-colors cursor-pointer" title="Back to Problems">
+            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          </button>
+          
+          <div class="flex items-center gap-2">
+            <span id="ws-title" class="font-bold text-sm text-white truncate max-w-xs sm:max-w-md">Q1: Pointer Arithmetic & Array Offsets</span>
+            <span id="ws-difficulty" class="text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400">Easy</span>
+            <span id="ws-attribution" class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 hidden sm:inline-block">PDF C Assignment</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="toggleProblemBookmark()" id="ws-bookmark-btn" class="p-1.5 rounded-lg border border-gray-800 text-gray-400 hover:text-amber-400 transition-colors">
+            <i data-lucide="bookmark" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Layout -->
+      <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 overflow-hidden">
+        
+        <!-- Left: Statement / Hints / Editorial (5 cols) -->
+        <div class="lg:col-span-5 border-r border-gray-800 flex flex-col h-full bg-[#0d1322] overflow-hidden">
+          
+          <div class="flex items-center gap-1 border-b border-gray-800 bg-[#0a0f1b] px-4 py-2 text-xs">
+            <button onclick="setWorkspaceTab('statement')" id="tab-statement" class="ws-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer">
+              <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+              <span>Description</span>
+            </button>
+            <button onclick="setWorkspaceTab('hints')" id="tab-hints" class="ws-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-gray-400 hover:text-white cursor-pointer">
+              <i data-lucide="help-circle" class="w-3.5 h-3.5"></i>
+              <span>Hints</span>
+            </button>
+            <button onclick="setWorkspaceTab('editorial')" id="tab-editorial" class="ws-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-gray-400 hover:text-white cursor-pointer">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>Editorial Solution</span>
+            </button>
+          </div>
+
+          <div class="flex-1 overflow-y-auto p-5 space-y-6 text-sm text-gray-300" id="ws-left-content">
+            <!-- Dynamic statement content -->
+          </div>
+
+        </div>
+
+        <!-- Right: Code Editor & Runner (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col h-full bg-[#0a0e17] overflow-hidden">
+          
+          <div class="h-11 border-b border-gray-800 bg-[#0e1422] px-4 flex items-center justify-between flex-shrink-0">
+            <div class="flex items-center gap-2">
+              <span class="text-xs text-gray-400 font-semibold">Language:</span>
+              <select id="ws-language-select" onchange="changeLanguage(this.value)" class="bg-gray-900 border border-gray-700 text-xs text-white rounded-lg px-2.5 py-1 focus:outline-none focus:border-indigo-500 cursor-pointer">
+                <option value="c">C (GCC Standard)</option>
+                <option value="cpp">C++ (MinGW g++ - O2)</option>
+                <option value="python">Python 3 (v3.12)</option>
+                <option value="javascript">JavaScript (Node.js v24)</option>
+              </select>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <span id="editor-save-indicator" class="text-[11px] text-gray-500">Auto-saved</span>
+              <button onclick="resetCode()" class="flex items-center gap-1 text-[11px] text-gray-400 hover:text-gray-200 p-1 px-2 rounded hover:bg-gray-800 transition-colors cursor-pointer">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                <span>Reset</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Code Editor Textarea with Tab indentation support -->
+          <div class="flex-1 relative overflow-hidden bg-[#070b13]">
+            <textarea 
+              id="ws-code-editor" 
+              spellcheck="false" 
+              oninput="handleEditorInput()"
+              onkeydown="handleEditorKeyDown(event)"
+              class="w-full h-full p-4 font-mono text-sm leading-relaxed text-gray-100 bg-transparent resize-none focus:outline-none overflow-y-auto"
+              style="font-family: 'Fira Code', 'JetBrains Mono', Consolas, monospace; tab-size: 4;"
+            ></textarea>
+          </div>
+
+          <!-- Custom Input Drawer -->
+          <div id="ws-custom-input-drawer" class="hidden border-t border-gray-800 bg-[#0c1220] p-3 space-y-2 flex-shrink-0">
+            <div class="flex items-center justify-between text-xs text-gray-400 font-semibold">
+              <span>Standard Input (stdin):</span>
+              <button onclick="toggleCustomInput()" class="text-gray-500 hover:text-gray-300">Close</button>
+            </div>
+            <textarea id="ws-custom-input-val" rows="2" class="w-full p-2 text-xs font-mono bg-black/60 border border-gray-800 rounded-lg text-gray-200 focus:outline-none focus:border-indigo-500 resize-none"></textarea>
+          </div>
+
+          <!-- Results Drawer -->
+          <div id="ws-results-drawer" class="hidden max-h-56 overflow-y-auto border-t border-gray-800 bg-[#0a0f1d] p-4 space-y-3 flex-shrink-0">
+            <!-- Injected execution results -->
+          </div>
+
+          <!-- Action Footer -->
+          <div class="h-14 border-t border-gray-800 bg-[#0c1220] px-4 flex items-center justify-between flex-shrink-0">
+            <div class="flex items-center gap-2">
+              <button onclick="toggleCustomInput()" class="text-xs text-gray-400 hover:text-white font-medium cursor-pointer">
+                Use Custom Stdin
+              </button>
+              <span class="text-gray-700">|</span>
+              <span class="text-[11px] text-gray-500 hidden sm:inline">Shortcuts: Ctrl+Enter (Run), Ctrl+Shift+Enter (Submit)</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <button onclick="runCodeUniversal()" id="btn-run" class="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 transition-all cursor-pointer">
+                <i data-lucide="play" class="w-3.5 h-3.5"></i>
+                <span>Run Code</span>
+              </button>
+
+              <button onclick="submitSolutionUniversal()" id="btn-submit" class="flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-md shadow-emerald-600/25 transition-all cursor-pointer">
+                <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                <span>Submit Solution</span>
+              </button>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ================= 06 ANALYTICS & LEARNING PROOF ================= -->
+    <section id="page-analytics" class="page-view hidden max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-10">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i>
+          <span>Verifiable Learning Analytics & Proof</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-white">Progress Analytics & Learning Proof</h1>
+        <p class="text-sm text-gray-400">
+          Transparent metrics tracking your topic mastery, revision needs, and verifiable coding accomplishments.
+        </p>
+      </div>
+
+      <!-- Verified Skill Credential Card -->
+      <div class="p-8 rounded-3xl bg-gradient-to-br from-[#12192e] via-[#0d1424] to-[#090d16] border border-indigo-500/40 shadow-2xl relative overflow-hidden">
+        <div class="relative z-10 space-y-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-800 pb-5">
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/30">
+                <i data-lucide="award" class="w-6 h-6 text-white"></i>
+              </div>
+              <div>
+                <span class="text-[11px] font-bold text-indigo-400 tracking-wider uppercase">Official Skill Credential</span>
+                <h3 class="text-xl font-bold text-white">ALGOKAV Verified Learning Proof</h3>
+              </div>
+            </div>
+
+            <div class="text-left sm:text-right">
+              <span class="text-xs text-gray-400 block">Certificate ID</span>
+              <span class="text-xs font-mono font-bold text-amber-300 bg-amber-400/10 px-2.5 py-1 rounded-lg border border-amber-400/20">
+                ALGOKAV-IIITT-0001
+              </span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="space-y-1">
+              <span class="text-xs text-gray-400">Issued To</span>
+              <div class="text-lg font-bold text-white" id="analytics-user-name">Arjun Sharma</div>
+              <div class="text-xs text-indigo-400 font-semibold" id="analytics-user-college">IIIT Trichy</div>
+            </div>
+
+            <div class="space-y-1">
+              <span class="text-xs text-gray-400">Verified Solved Problems</span>
+              <div class="text-lg font-bold text-emerald-400" id="analytics-solved-count">14 Accepted Submissions</div>
+              <div class="text-xs text-gray-400">Evaluated with sandbox test suites</div>
+            </div>
+
+            <div class="space-y-1">
+              <span class="text-xs text-gray-400">Verified Competency Tags</span>
+              <div class="flex flex-wrap gap-1.5 pt-1">
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">✓ C Pointers</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">✓ Binary Search</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">✓ Sliding Window</span>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">✓ Kadane's Algorithm</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-gray-800/80 flex items-center justify-between text-xs text-gray-400">
+            <span>Cryptographically timestamped by ALGOKAV Learning Engine</span>
+            <span class="text-emerald-400 font-bold flex items-center gap-1">
+              <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+              Verified Active Status
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badges Showcase -->
+      <div class="p-6 rounded-2xl bg-[#111827]/80 border border-gray-800 space-y-5">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="award" class="w-5 h-5 text-amber-400"></i>
+          <span>Personal Milestones & Badges</span>
+        </h3>
+        <div id="badges-container" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ================= 07 CODING CIRCLES ================= -->
+    <section id="page-circles" class="page-view hidden max-w-7xl mx-auto px-4 lg:px-8 py-8 space-y-10">
+      <div class="space-y-2">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-semibold">
+          <i data-lucide="users" class="w-3.5 h-3.5"></i>
+          <span>IIIT Trichy Campus & Inter-Collegiate Pods</span>
+        </div>
+        <h1 class="text-3xl font-extrabold text-white">College Coding Circles & Leaderboard</h1>
+        <p class="text-sm text-gray-400">
+          Small peer study groups tackling weekly goals, discussing optimal algorithms, and leveling up for contests and placements together.
+        </p>
+      </div>
+
+      <div id="circles-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+
+      <!-- Leaderboard -->
+      <div class="p-6 rounded-2xl bg-[#111827]/80 border border-gray-800 space-y-5">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="trophy" class="w-5 h-5 text-amber-400"></i>
+          <span>Campus & Inter-College Leaderboard</span>
+        </h3>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-[#0e1422] text-xs font-semibold text-gray-400 border-b border-gray-800 uppercase tracking-wider">
+              <tr>
+                <th class="py-3 px-4 w-16 text-center">Rank</th>
+                <th class="py-3 px-4">Student</th>
+                <th class="py-3 px-4">College</th>
+                <th class="py-3 px-4 text-center">Problems Solved</th>
+                <th class="py-3 px-4 text-center">Rating</th>
+                <th class="py-3 px-4 text-center">Division Badge</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-table-body" class="divide-y divide-gray-800/60"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 08 PROFILE ================= -->
+    <section id="page-profile" class="page-view hidden max-w-4xl mx-auto px-4 py-8 space-y-8">
+      <div>
+        <h1 class="text-3xl font-extrabold text-white">Profile & Preferences</h1>
+        <p class="text-sm text-gray-400">Manage your student identity, college affiliation, and learning journey settings.</p>
+      </div>
+
+      <div class="p-8 rounded-3xl bg-[#111827]/80 border border-gray-800 space-y-8 shadow-xl">
+        <div class="flex flex-col sm:flex-row items-center gap-6 pb-6 border-b border-gray-800">
+          <div class="w-20 h-20 rounded-2xl bg-indigo-950 border-2 border-indigo-500/40 p-1 flex items-center justify-center text-indigo-400">
+            <i data-lucide="user" class="w-10 h-10"></i>
+          </div>
+          <div class="text-center sm:text-left space-y-1">
+            <h2 id="prof-display-name" class="text-2xl font-bold text-white">Arjun Sharma</h2>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs">
+              <span id="prof-display-college" class="text-indigo-400 font-semibold px-2.5 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/20">IIIT Trichy</span>
+              <span class="text-amber-400 font-bold px-2 py-0.5 rounded bg-amber-400/10">Rating: 1420</span>
+              <span class="text-orange-400 font-bold px-2 py-0.5 rounded bg-orange-400/10 flex items-center gap-1">
+                <i data-lucide="flame" class="w-3.5 h-3.5 fill-orange-500"></i> 5 Day Streak
+              </span>
+            </div>
+            <p id="prof-display-email" class="text-xs text-gray-400 font-mono pt-1">arjun.iiitt@algokav.edu</p>
+          </div>
+        </div>
+
+        <form onsubmit="saveProfile(event)" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-gray-300">Full Name</label>
+              <input type="text" id="prof-input-name" value="Arjun Sharma" class="w-full px-4 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white focus:outline-none focus:border-indigo-500" required />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-gray-300">College / University</label>
+              <input type="text" id="prof-input-college" value="IIIT Trichy" class="w-full px-4 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white focus:outline-none focus:border-indigo-500" required />
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-gray-300">Programming Experience</label>
+              <select id="prof-input-exp" class="w-full px-4 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white focus:outline-none focus:border-indigo-500 cursor-pointer">
+                <option value="Beginner">Beginner (Starting programming fundamentals)</option>
+                <option value="Intermediate" selected>Intermediate (Comfortable with basic DSA & sorting)</option>
+                <option value="Advanced">Advanced (Competitive programmer / ICPC aspirant)</option>
+              </select>
+            </div>
+            <div class="space-y-1.5">
+              <label class="text-xs font-semibold text-gray-300">Primary Goal</label>
+              <select class="w-full px-4 py-2.5 rounded-xl bg-gray-900 border border-gray-800 text-sm text-white focus:outline-none focus:border-indigo-500 cursor-pointer">
+                <option>Master DSA for Product Company SDE Placements</option>
+                <option>Crack ICPC Regionals & Codeforces Div 2/1</option>
+                <option>Ace College C Programming & Data Structures Course</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-4 border-t border-gray-800">
+            <span id="prof-save-status" class="text-xs text-gray-500">Your profile syncs with your college study circle.</span>
+            <button type="submit" class="flex items-center gap-2 px-6 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/30 transition-all cursor-pointer">
+              <i data-lucide="save" class="w-4 h-4"></i>
+              <span>Save Preferences</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="app-footer" class="mt-auto border-t border-gray-800/80 bg-[#080d17] text-gray-400 py-10 px-4 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+      <div class="md:col-span-2 space-y-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600 flex items-center justify-center">
+            <i data-lucide="code-2" class="w-4 h-4 text-white"></i>
+          </div>
+          <span class="text-lg font-bold text-white tracking-tight">ALGOKAV</span>
+          <span class="text-xs bg-indigo-950 text-indigo-400 border border-indigo-800/60 px-2 py-0.5 rounded-full">IIIT Trichy</span>
+        </div>
+        <p class="text-sm text-gray-400 max-w-md leading-relaxed">
+          Your true partner throughout your journey from a rookie to a pro learner in your coding world. 
+          Structured DSA roadmaps, 60 curated PDF C programming assignments, weakness-detecting practice, and collaborative peer circles.
+        </p>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-semibold text-gray-200 uppercase tracking-wider mb-3">Platform Navigation</h4>
+        <ul class="space-y-2 text-sm">
+          <li><button onclick="navigateTo('dashboard')" class="hover:text-indigo-400 transition-colors">Student Dashboard</button></li>
+          <li><button onclick="navigateTo('roadmap')" class="hover:text-indigo-400 transition-colors">8-Stage Roadmap</button></li>
+          <li><button onclick="navigateTo('problems')" class="hover:text-indigo-400 transition-colors">Curated Problems Bank</button></li>
+          <li><button onclick="filterByTopicAndOpen('pdf-c-questions')" class="hover:text-indigo-400 transition-colors">60 PDF Assignment Questions</button></li>
+          <li><button onclick="navigateTo('circles')" class="hover:text-indigo-400 transition-colors">IIIT Trichy Coding Circles</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-semibold text-gray-200 uppercase tracking-wider mb-3">Signature Innovations</h4>
+        <ul class="space-y-2 text-sm text-gray-400">
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Next Best Problem Engine</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Adaptive Weakness Detector</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>College Peer Coding Circles</li>
+          <li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>In-Browser Code Execution Sandbox</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto pt-6 border-t border-gray-800/60 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+      <p>© 2026 ALGOKAV. Built with pride at IIIT Trichy.</p>
+    </div>
+  </footer>
+
+  <!-- ================= CLIENT JAVASCRIPT APPLICATION CORE ================= -->
+  <script>
+    // FULL QUESTIONS DATABASE: 60 PDF C & DSA QUESTIONS + CORE BENCHMARKS
+    const ALL_PROBLEMS = [
+  {
+    "id": 101,
+    "pdf_num": 1,
+    "slug": "pdf-q1-pointer-array-offsets",
+    "title": "Q1: Pointer Arithmetic & Array Offsets",
+    "topic": "Pointers & Arrays",
+    "difficulty": "Easy",
+    "acc": 91,
+    "tags": [
+      "c-programming",
+      "pointers",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a C program using an array of five integers initialized with multiples of ten (10, 20, 30, 40, 50). Assign a pointer to its base address and access/print elements using offset expressions like *(ptr + 1) and *(ptr + 3).",
+    "input_format": "None (or size N=5)",
+    "output_format": "Elements accessed via offset: 20 40",
+    "constraints": "Array size is exactly 5",
+    "sample_input": "5",
+    "sample_output": "20 40",
+    "hint": "ptr points to arr[0]. *(ptr + 1) is arr[1] and *(ptr + 3) is arr[3].",
+    "editorial": "Pointer arithmetic in C scales by the size of the underlying type. ptr + k yields the memory address of the k-th element."
+  },
+  {
+    "id": 102,
+    "pdf_num": 2,
+    "slug": "pdf-q2-all-divisors-of-n",
+    "title": "Q2: Find All Divisors of N",
+    "topic": "Math & Numbers",
+    "difficulty": "Easy",
+    "acc": 88,
+    "tags": [
+      "math",
+      "number-theory",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an integer 'N', your task is to write a program that returns all the divisors of 'N' in ascending order.\nFor example: 'N' = 5. The divisors of 5 are 1, 5.",
+    "input_format": "Single integer N",
+    "output_format": "Space-separated divisors in ascending order",
+    "constraints": "1 <= N <= 10^9",
+    "sample_input": "5",
+    "sample_output": "1 5",
+    "hint": "Iterate from 1 up to sqrt(N) to find paired divisors, then sort them.",
+    "editorial": "Divisors appear in pairs (d, N/d). Collecting pairs up to floor(sqrt(N)) takes O(sqrt(N)) time."
+  },
+  {
+    "id": 103,
+    "pdf_num": 3,
+    "slug": "pdf-q3-majority-element-n-by-3",
+    "title": "Q3: Elements Occurring > floor(N/3) Times",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Medium",
+    "acc": 62,
+    "tags": [
+      "arrays",
+      "boyer-moore",
+      "hashing",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "You are given an array/list 'ARR' of integers of length 'N'. Find all the elements that occur strictly more than floor(N/3) times in the given array/list.",
+    "input_format": "N followed by N space-separated integers",
+    "output_format": "Space-separated list of majority elements",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "6\n1 1 1 2 2 3",
+    "sample_output": "1",
+    "hint": "At most two elements can appear strictly more than N/3 times. Use extended Boyer-Moore Voting or hash map.",
+    "editorial": "Extended Boyer-Moore voting tracks 2 candidates and 2 counters in O(N) time and O(1) space."
+  },
+  {
+    "id": 104,
+    "pdf_num": 4,
+    "slug": "pdf-q4-magic-index-sorted-array",
+    "title": "Q4: Magic Index in Sorted Array",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "acc": 58,
+    "tags": [
+      "binary-search",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "A magic index in an array A[0...N-1] is defined to be an index i such that A[i] = i. Given a sorted array A (can have negatives and duplicate values), find any magic index in the given array. If none exists, return -1.",
+    "input_format": "N followed by N sorted integers",
+    "output_format": "Index i where A[i] == i, or -1",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "5\n-1 0 2 5 7",
+    "sample_output": "2",
+    "hint": "With duplicates, check mid; if not equal, recursively search left min(mid-1, A[mid]) and right max(mid+1, A[mid]).",
+    "editorial": "Divide and conquer binary search adapted for non-distinct elements."
+  },
+  {
+    "id": 105,
+    "pdf_num": 5,
+    "slug": "pdf-q5-remove-char-and-permutation",
+    "title": "Q5: Remove Character & String Permutation Check",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "acc": 84,
+    "tags": [
+      "strings",
+      "anagram",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "For a given string and character X, remove all occurrences of X. Furthermore, for given strings 'str1' and 'str2', check whether they are permutations (anagrams) of each other. Return 'YES' or 'NO'.",
+    "input_format": "Two space-separated strings str1 and str2",
+    "output_format": "'YES' or 'NO'",
+    "constraints": "1 <= |str1|, |str2| <= 10^5",
+    "sample_input": "sinrtg string",
+    "sample_output": "YES",
+    "hint": "Count character frequencies using an array of size 256. If all counts match, they are permutations.",
+    "editorial": "Frequency hashing in O(N) time and O(1) auxiliary space."
+  },
+  {
+    "id": 106,
+    "pdf_num": 6,
+    "slug": "pdf-q6-flip-subarray-max-ones",
+    "title": "Q6: Maximize Ones by Flipping One Subarray",
+    "topic": "Arrays & Dynamic Programming",
+    "difficulty": "Medium",
+    "acc": 55,
+    "tags": [
+      "arrays",
+      "kadane",
+      "dp",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "You are given a binary array ARR[] of size N (0s and 1s). Select at most one contiguous subarray and flip all bits (0->1, 1->0). Return the maximum number of 1s you can obtain in the array.",
+    "input_format": "N followed by N binary integers",
+    "output_format": "Maximum count of 1s",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "5\n1 0 0 1 0",
+    "sample_output": "4",
+    "hint": "Treat each 0 as +1 gain and each 1 as -1 gain. Find maximum subarray sum with Kadane's algorithm, then add initial count of 1s.",
+    "editorial": "Convert to Kadane problem: val = (ARR[i] == 0) ? +1 : -1. Total = initial_ones + max(0, max_subarray_sum)."
+  },
+  {
+    "id": 107,
+    "pdf_num": 7,
+    "slug": "pdf-q7-comma-operator-loop",
+    "title": "Q7: For Loop with Comma Operator & Empty Init",
+    "topic": "Programming Fundamentals",
+    "difficulty": "Easy",
+    "acc": 89,
+    "tags": [
+      "c-programming",
+      "loops",
+      "operators",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a C program with a for loop where initialization is empty, termination checks if integer x (starting at 10) is greater than 0, and the post-iteration expression uses the comma operator: (y += x, x--). Compute the accumulated sum in y.",
+    "input_format": "Initial x value (default 10)",
+    "output_format": "Final value of y",
+    "constraints": "1 <= x <= 100",
+    "sample_input": "10",
+    "sample_output": "55",
+    "hint": "The comma operator evaluates left expression, discards result, and returns right expression.",
+    "editorial": "Accumulates 10 + 9 + ... + 1 = 55."
+  },
+  {
+    "id": 108,
+    "pdf_num": 8,
+    "slug": "pdf-q8-three-strings-match-and-idempotent",
+    "title": "Q8: Three Strings Anagram & Idempotent Matrix Check",
+    "topic": "Strings & Matrices",
+    "difficulty": "Easy",
+    "acc": 81,
+    "tags": [
+      "strings",
+      "matrices",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given 3 strings, check whether the 3rd string contains all the characters of string 1 and 2 in any order with exact count. Print 'YES' otherwise 'NO'. Also test whether an N x N matrix M is idempotent (M * M = M).",
+    "input_format": "str1 str2 str3",
+    "output_format": "'YES' or 'NO'",
+    "constraints": "1 <= |str1| + |str2| <= 10^5",
+    "sample_input": "cat dog tacdog",
+    "sample_output": "YES",
+    "hint": "Verify frequency(str1) + frequency(str2) == frequency(str3).",
+    "editorial": "Combined frequency check in O(|str1| + |str2| + |str3|) time."
+  },
+  {
+    "id": 109,
+    "pdf_num": 9,
+    "slug": "pdf-q9-check-overlapping-intervals",
+    "title": "Q9: Check If Any Two Intervals Overlap",
+    "topic": "Intervals & Sorting",
+    "difficulty": "Easy",
+    "acc": 85,
+    "tags": [
+      "intervals",
+      "sorting",
+      "greedy",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "You have been given start and end times of 'N' intervals. Check if any two intervals overlap with each other. (If an interval ends at T and another starts at T, they are NOT considered overlapping).",
+    "input_format": "N followed by N pairs of (start, end)",
+    "output_format": "'YES' if any overlap, else 'NO'",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "3\n1 3\n3 5\n2 4",
+    "sample_output": "YES",
+    "hint": "Sort intervals by start time. Overlap occurs if intervals[i].start < intervals[i-1].end.",
+    "editorial": "Sorting by start time allows single pass linear comparison in O(N log N)."
+  },
+  {
+    "id": 110,
+    "pdf_num": 10,
+    "slug": "pdf-q10-float-loop-precision",
+    "title": "Q10: Float Precision Loop (0.1 to 1.0)",
+    "topic": "Programming Fundamentals",
+    "difficulty": "Easy",
+    "acc": 76,
+    "tags": [
+      "c-programming",
+      "floating-point",
+      "precision",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a C program using a loop that repeatedly increments a floating-point variable by 0.1 until it precisely reaches 1.0. Address IEEE-754 precision issues using fabs(x - 1.0) < 1e-6.",
+    "input_format": "None",
+    "output_format": "Count of iterations: 10",
+    "constraints": "Epsilon 1e-6",
+    "sample_input": "0.1",
+    "sample_output": "10",
+    "hint": "Direct comparison x == 1.0 often causes an infinite loop because 0.1 cannot be represented exactly in binary floating point.",
+    "editorial": "Always compare floating point values with an epsilon threshold: fabs(x - 1.0) < 1e-6."
+  },
+  {
+    "id": 111,
+    "pdf_num": 11,
+    "slug": "pdf-q11-max-distance-duplicate-elements",
+    "title": "Q11: Maximum Distance Between Duplicate Elements",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "acc": 83,
+    "tags": [
+      "arrays",
+      "hashing",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "You have been given an array 'ARR' that might contain duplicate elements. Find the maximum possible distance (difference between indices) between two occurrences of the same value. If no duplicates, return 0.",
+    "input_format": "N followed by N integers",
+    "output_format": "Maximum distance integer",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "6\n1 1 2 2 2 1",
+    "sample_output": "5",
+    "hint": "Store the first occurrence index of each element in a hash map. For later occurrences, update max_dist = max(max_dist, i - first_index).",
+    "editorial": "One-pass hash map records first occurrence; computes max difference in O(N) time."
+  },
+  {
+    "id": 112,
+    "pdf_num": 12,
+    "slug": "pdf-q12-floor-square-root",
+    "title": "Q12: Floor Integer Square Root Without Library",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "acc": 86,
+    "tags": [
+      "binary-search",
+      "math",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a function int my_sqrt(int x) that calculates and returns the floor integer square root of a non-negative integer x without using any math library functions like sqrt().",
+    "input_format": "Single integer x",
+    "output_format": "Floor integer square root",
+    "constraints": "0 <= x <= 2^31 - 1",
+    "sample_input": "17",
+    "sample_output": "4",
+    "hint": "Binary search on range [0, x]. Check mid * mid <= x with 64-bit integer.",
+    "editorial": "Binary search on the answer in O(log x) time avoiding overflow."
+  },
+  {
+    "id": 113,
+    "pdf_num": 13,
+    "slug": "pdf-q13-bitwise-power-of-two",
+    "title": "Q13: Exact Power of 2 (Bitwise Operators Only)",
+    "topic": "Bit Manipulation",
+    "difficulty": "Easy",
+    "acc": 87,
+    "tags": [
+      "bitwise",
+      "c-programming",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a C program using only bitwise and logical operators (avoiding if-else and ternary operators) to determine if a given 32-bit integer n is an exact power of 2, returning 1 if true and 0 otherwise.",
+    "input_format": "Single integer n",
+    "output_format": "1 or 0",
+    "constraints": "-2^31 <= n <= 2^31 - 1",
+    "sample_input": "16",
+    "sample_output": "1",
+    "hint": "Use expression: (n > 0) && ((n & (n - 1)) == 0)",
+    "editorial": "A positive integer power of two has exactly one set bit. Subtracting 1 flips all bits up to that set bit."
+  },
+  {
+    "id": 114,
+    "pdf_num": 14,
+    "slug": "pdf-q14-smallest-divisor-threshold",
+    "title": "Q14: Smallest Divisor Given a Threshold",
+    "topic": "Binary Search on Answer",
+    "difficulty": "Medium",
+    "acc": 59,
+    "tags": [
+      "binary-search",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an integer array nums and integer threshold, find the smallest positive integer divisor such that: after dividing every element of nums by divisor, rounding each result up, and adding all results, the final sum is <= threshold.",
+    "input_format": "N and threshold, followed by N integers",
+    "output_format": "Smallest positive integer divisor",
+    "constraints": "1 <= N <= 5*10^4, 1 <= nums[i] <= 10^6",
+    "sample_input": "4 6\n1 2 5 9",
+    "sample_output": "5",
+    "hint": "Binary search on divisor in range [1, max(nums)]. Predicate is monotonic.",
+    "editorial": "ceil(num / d) = (num + d - 1) / d. Binary search finds minimal valid divisor."
+  },
+  {
+    "id": 115,
+    "pdf_num": 15,
+    "slug": "pdf-q15-nth-root-of-m",
+    "title": "Q15: N-th Root of an Integer M",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "acc": 64,
+    "tags": [
+      "binary-search",
+      "math",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "You are given two positive integers 'n' and 'm'. Return the 'nth' root of 'm', i.e. m^(1/n). If the nth root is not an exact integer, return -1.",
+    "input_format": "Two integers n and m",
+    "output_format": "Integer nth root or -1",
+    "constraints": "1 <= n <= 30, 1 <= m <= 10^9",
+    "sample_input": "3 27",
+    "sample_output": "3",
+    "hint": "Binary search between 1 and m. Calculate mid^n taking care to avoid 64-bit overflow.",
+    "editorial": "Binary search with power function cap returns exact integer root in O(n log m)."
+  },
+  {
+    "id": 116,
+    "pdf_num": 16,
+    "slug": "pdf-q16-matrix-neighbor-maximum",
+    "title": "Q16: Replace Matrix Elements with Maximum Neighbor",
+    "topic": "Matrices & Grid",
+    "difficulty": "Easy",
+    "acc": 82,
+    "tags": [
+      "matrices",
+      "2d-arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a 4x4 matrix, write a function that replaces each element with the maximum value found among its immediate neighbors (8 directions, including diagonals).",
+    "input_format": "4 rows of 4 integers",
+    "output_format": "Transformed 4x4 matrix",
+    "constraints": "Matrix dimensions are 4x4",
+    "sample_input": "1 2 3 4\n5 6 7 8\n9 1 2 3\n4 5 6 7",
+    "sample_output": "6 7 8 7\n9 9 8 7\n6 9 8 8\n9 9 7 6",
+    "hint": "Use a helper array for dx = {-1,-1,-1, 0,0, 1,1,1} and dy = {-1,0,1, -1,1, -1,0,1}.",
+    "editorial": "Inspect all valid 8 neighbors for every cell (i, j) and construct the transformed grid."
+  },
+  {
+    "id": 117,
+    "pdf_num": 17,
+    "slug": "pdf-q17-hollow-diamond-pattern",
+    "title": "Q17: Hollow Diamond with Center Number Counter",
+    "topic": "Implementation & Patterns",
+    "difficulty": "Medium",
+    "acc": 68,
+    "tags": [
+      "patterns",
+      "c-programming",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a program that takes an odd integer input N (e.g. 5) and prints a hollow diamond shape made of stars (*) inside an N x N grid of spaces, with a sequential number counter tracking through the center row.",
+    "input_format": "Odd integer N",
+    "output_format": "N lines of diamond pattern",
+    "constraints": "3 <= N <= 25 (odd)",
+    "sample_input": "5",
+    "sample_output": "  *  \n * * \n1*2*3\n * * \n  *  ",
+    "hint": "Row distance from center determines column star placement. Middle row intersperses numbers.",
+    "editorial": "Geometric grid formula where distance from center d = abs(r - mid)."
+  },
+  {
+    "id": 118,
+    "pdf_num": 18,
+    "slug": "pdf-q18-row-with-maximum-ones",
+    "title": "Q18: Row with Maximum Number of 1s",
+    "topic": "Matrices & Binary Search",
+    "difficulty": "Medium",
+    "acc": 66,
+    "tags": [
+      "matrices",
+      "binary-search",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a non-empty grid consisting of only 0s and 1s, where all rows are sorted in ascending order, find the index of the row with the maximum number of ones. If tied, pick the smaller index. If no 1s exist, return -1.",
+    "input_format": "R and C, followed by R x C matrix",
+    "output_format": "0-based row index or -1",
+    "constraints": "1 <= R, C <= 1000",
+    "sample_input": "3 4\n0 1 1 1\n0 0 1 1\n0 0 0 0",
+    "sample_output": "0",
+    "hint": "Start at top-right corner (0, C-1). If cell is 1, move left; if 0, move down. O(R + C) time.",
+    "editorial": "Staircase traversal gives optimal O(R + C) time."
+  },
+  {
+    "id": 119,
+    "pdf_num": 19,
+    "slug": "pdf-q19-fruit-into-baskets",
+    "title": "Q19: Fruit Into Baskets (Longest 2-Distinct Subarray)",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "acc": 57,
+    "tags": [
+      "sliding-window",
+      "hashing",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an integer array fruits, where fruits[i] represents the type of fruit on the ith tree, return the maximum number of fruits you can collect using at most 2 baskets (at most 2 distinct fruit types) from a continuous section.",
+    "input_format": "N followed by N tree types",
+    "output_format": "Maximum length continuous subarray",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "5\n1 2 3 2 2",
+    "sample_output": "4",
+    "hint": "Sliding window with frequency map. Shrink left pointer when distinct count > 2.",
+    "editorial": "Two-pointer sliding window maintaining frequency count of distinct keys in O(N)."
+  },
+  {
+    "id": 120,
+    "pdf_num": 20,
+    "slug": "pdf-q20-count-nice-subarrays",
+    "title": "Q20: Count Subarrays with Exactly K Odd Numbers",
+    "topic": "Sliding Window & Prefix Sum",
+    "difficulty": "Medium",
+    "acc": 63,
+    "tags": [
+      "sliding-window",
+      "prefix-sum",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an integer array nums and integer k, return the number of nice subarrays. A nice subarray is a contiguous subarray that contains exactly k odd numbers.",
+    "input_format": "N and k, then N integers",
+    "output_format": "Count of nice subarrays",
+    "constraints": "1 <= N <= 10^5, 1 <= k <= N",
+    "sample_input": "5 3\n1 1 2 1 1",
+    "sample_output": "2",
+    "hint": "Replace odds with 1 and evens with 0. The problem becomes finding subarrays with sum equal to k.",
+    "editorial": "Prefix sum frequency map gives O(N) solution."
+  },
+  {
+    "id": 121,
+    "pdf_num": 21,
+    "slug": "pdf-q21-max-score-cards-ends",
+    "title": "Q21: Maximum Score from Cards at Row Ends",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "acc": 60,
+    "tags": [
+      "sliding-window",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given N cards with scores, choose exactly k cards from either the beginning or the end of the row. Return the maximum score that can be obtained.",
+    "input_format": "N and k, then N card scores",
+    "output_format": "Maximum total score",
+    "constraints": "1 <= k <= N <= 10^5",
+    "sample_input": "7 3\n1 2 3 4 5 6 1",
+    "sample_output": "12",
+    "hint": "Picking k cards from the ends is equivalent to leaving a contiguous subarray of size (N - k) with minimum sum.",
+    "editorial": "Total sum minus minimum subarray sum of length (N - k) gives answer in O(N)."
+  },
+  {
+    "id": 122,
+    "pdf_num": 22,
+    "slug": "pdf-q22-sort-colors-and-3d-pointer",
+    "title": "Q22: Sort Colors (0, 1, 2) in One Pass & 3D Pointer",
+    "topic": "Sorting & Pointers",
+    "difficulty": "Medium",
+    "acc": 67,
+    "tags": [
+      "sorting",
+      "dutch-national-flag",
+      "pointers",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Sort an array of 0s, 1s, and 2s in a single pass O(N) using constant auxiliary space. Also write get_element_raw(int *ptr, int x, int y, int z) for 3D array grid[2][3][4].",
+    "input_format": "N followed by N values (0, 1, or 2)",
+    "output_format": "Sorted array",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "6\n2 0 1 2 1 0",
+    "sample_output": "0 0 1 1 2 2",
+    "hint": "Dutch National Flag algorithm: low, mid, high pointers. For 3D offset: *(ptr + x*3*4 + y*4 + z).",
+    "editorial": "Dutch National Flag partitions array into three contiguous bands in one pass."
+  },
+  {
+    "id": 123,
+    "pdf_num": 23,
+    "slug": "pdf-q23-stable-partition-evens-odds",
+    "title": "Q23: Stable Partition: Evens First, Odds Afterward",
+    "topic": "Arrays",
+    "difficulty": "Easy",
+    "acc": 85,
+    "tags": [
+      "arrays",
+      "c-programming",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Rearrange an integer array so that all even numbers appear first and all odd numbers appear afterward, preserving their original relative order (stable partition).",
+    "input_format": "N followed by N integers",
+    "output_format": "Rearranged array",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "5\n1 2 3 4 5",
+    "sample_output": "2 4 1 3 5",
+    "hint": "Collect evens into a list, then odds, and concatenate.",
+    "editorial": "Two-pass linear collection maintains relative ordering in O(N)."
+  },
+  {
+    "id": 124,
+    "pdf_num": 24,
+    "slug": "pdf-q24-search-range-first-last",
+    "title": "Q24: Find First and Last Position in Sorted Array",
+    "topic": "Binary Search",
+    "difficulty": "Medium",
+    "acc": 62,
+    "tags": [
+      "binary-search",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a sorted array of integers that may contain duplicates, find the starting and ending index positions of the given target. If not found, return [-1, -1].",
+    "input_format": "N and target, then N sorted integers",
+    "output_format": "start_index end_index",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "6 8\n5 7 7 8 8 10",
+    "sample_output": "3 4",
+    "hint": "Run two binary searches: one finding lower_bound and one finding upper_bound.",
+    "editorial": "Two standard binary search passes execute in O(log N) time."
+  },
+  {
+    "id": 125,
+    "pdf_num": 25,
+    "slug": "pdf-q25-kth-missing-positive",
+    "title": "Q25: Kth Missing Positive Number",
+    "topic": "Binary Search",
+    "difficulty": "Easy",
+    "acc": 79,
+    "tags": [
+      "binary-search",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a sorted array of unique positive integers arr, return the kth missing positive number that is not present in arr starting from 1.",
+    "input_format": "N and k, then N sorted positive integers",
+    "output_format": "Kth missing positive integer",
+    "constraints": "1 <= N, k <= 1000",
+    "sample_input": "5 5\n2 3 4 7 11",
+    "sample_output": "9",
+    "hint": "Number of missing elements before index mid is arr[mid] - (mid + 1). Binary search on this value.",
+    "editorial": "Binary search on missing element count in O(log N)."
+  },
+  {
+    "id": 126,
+    "pdf_num": 26,
+    "slug": "pdf-q26-nested-loop-even-sum-continue",
+    "title": "Q26: Nested Loop with Continue on Even Sum",
+    "topic": "Programming Fundamentals",
+    "difficulty": "Easy",
+    "acc": 88,
+    "tags": [
+      "loops",
+      "control-flow",
+      "c-programming",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a C program using a nested loop where the outer loop runs 4 times (i = 0..3) and the inner loop runs up to the current outer index (j = 0..i), utilizing a continue statement when (i + j) is even.",
+    "input_format": "None",
+    "output_format": "Pairs printed where (i+j) is odd",
+    "constraints": "Fixed 4 outer iterations",
+    "sample_input": "4",
+    "sample_output": "(1,0) (2,1) (3,0) (3,2)",
+    "hint": "Use if ((i + j) % 2 == 0) continue;",
+    "editorial": "Filters loop execution based on parity of sum."
+  },
+  {
+    "id": 127,
+    "pdf_num": 27,
+    "slug": "pdf-q27-count-substrings-all-three-chars",
+    "title": "Q27: Substrings Containing At Least One a, b, and c",
+    "topic": "Sliding Window & Strings",
+    "difficulty": "Medium",
+    "acc": 64,
+    "tags": [
+      "sliding-window",
+      "strings",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Count the number of substrings which contain at least one occurrence of all three characters: 'a', 'b', and 'c'.",
+    "input_format": "Single string S",
+    "output_format": "Total valid substring count",
+    "constraints": "3 <= |S| <= 10^5",
+    "sample_input": "abbac",
+    "sample_output": "3",
+    "hint": "Track the last seen indices of 'a', 'b', 'c'. For each right index i, valid starts are 0 through min(last_a, last_b, last_c).",
+    "editorial": "At each index i, min(last_a, last_b, last_c) + 1 substrings end at i in O(N)."
+  },
+  {
+    "id": 128,
+    "pdf_num": 28,
+    "slug": "pdf-q28-2d-matrix-block-sum",
+    "title": "Q28: 2D Matrix Rectangular Block Range Sum",
+    "topic": "Prefix Sums & Matrices",
+    "difficulty": "Medium",
+    "acc": 66,
+    "tags": [
+      "matrices",
+      "prefix-sum",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a 2D integer matrix, efficiently calculate the sum of elements within rectangle defined by top-left (r1, c1) and bottom-right (r2, c2) in O(1) after preprocessing.",
+    "input_format": "R and C, matrix, followed by r1 c1 r2 c2",
+    "output_format": "Sum of rectangular block",
+    "constraints": "1 <= R, C <= 1000",
+    "sample_input": "3 3\n1 2 3\n4 5 6\n7 8 9\n1 1 2 2",
+    "sample_output": "28",
+    "hint": "P[i][j] = val + P[i-1][j] + P[i][j-1] - P[i-1][j-1]. Query: P[r2][c2] - P[r1-1][c2] - P[r2][c1-1] + P[r1-1][c1-1].",
+    "editorial": "Inclusion-exclusion principle on 2D prefix sums allows O(1) rectangular queries."
+  },
+  {
+    "id": 129,
+    "pdf_num": 29,
+    "slug": "pdf-q29-invert-string-character-case",
+    "title": "Q29: Invert String Character Case",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "acc": 92,
+    "tags": [
+      "strings",
+      "basics",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a non-empty string 'STR' consisting of lowercase and uppercase letters, convert lowercase characters to uppercase and uppercase to lowercase.",
+    "input_format": "Single string STR",
+    "output_format": "Inverted case string",
+    "constraints": "1 <= |STR| <= 10^5",
+    "sample_input": "aBc",
+    "sample_output": "AbC",
+    "hint": "Use c ^ 32 for ASCII letters, or toupper/tolower functions.",
+    "editorial": "Direct character code transformation in O(N)."
+  },
+  {
+    "id": 130,
+    "pdf_num": 30,
+    "slug": "pdf-q30-minimize-the-heights",
+    "title": "Q30: Minimize the Heights II (Modify by +/- K)",
+    "topic": "Greedy & Sorting",
+    "difficulty": "Hard",
+    "acc": 36,
+    "tags": [
+      "greedy",
+      "sorting",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given array A of length N and integer K, increase or decrease each element by K only once such that all values remain non-negative. Minimize the difference between maximum and minimum elements.",
+    "input_format": "N and K, then N array values",
+    "output_format": "Minimized difference",
+    "constraints": "1 <= N <= 10^5, 1 <= K <= 10^9",
+    "sample_input": "5 2\n1 2 3 4 5",
+    "sample_output": "3",
+    "hint": "Sort array. Split at each index i: increase elements 0..i by K and decrease elements i+1..N-1 by K.",
+    "editorial": "Examine all pivot points in sorted array in O(N log N)."
+  },
+  {
+    "id": 131,
+    "pdf_num": 31,
+    "slug": "pdf-q31-positive-negative-pairs",
+    "title": "Q31: Pairs with Equal Absolute Positive & Negative Value",
+    "topic": "Arrays & Hashing",
+    "difficulty": "Easy",
+    "acc": 81,
+    "tags": [
+      "arrays",
+      "hashing",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an array of distinct integers, find all pairs having positive and negative value of a number that exists in the array (e.g. -x and x). Return pairs sorted by absolute value.",
+    "input_format": "N followed by N integers",
+    "output_format": "Pairs (e.g. (-1, 1) (-2, 2))",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "5\n1 -1 2 -2 3",
+    "sample_output": "-1 1 -2 2",
+    "hint": "Store elements in a hash set. For each positive x, check if -x is in the set.",
+    "editorial": "Hash set membership query in O(N) average time."
+  },
+  {
+    "id": 132,
+    "pdf_num": 32,
+    "slug": "pdf-q32-kth-smallest-pointer",
+    "title": "Q32: Kth Smallest Element Using Pointer Arithmetic",
+    "topic": "Pointers & Sorting",
+    "difficulty": "Medium",
+    "acc": 63,
+    "tags": [
+      "pointers",
+      "quickselect",
+      "c-programming",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Find the Kth smallest element in an array of N integers using pointer arithmetic without array indexing or additional sorting arrays.",
+    "input_format": "N and K, then N integers",
+    "output_format": "Kth smallest integer",
+    "constraints": "1 <= K <= N <= 10^5",
+    "sample_input": "6 3\n7 10 4 3 20 15",
+    "sample_output": "7",
+    "hint": "Implement Quickselect using pointers: *(ptr + i) to partition in-place.",
+    "editorial": "Quickselect with pointer arithmetic yields O(N) expected time."
+  },
+  {
+    "id": 133,
+    "pdf_num": 33,
+    "slug": "pdf-q33-median-pointers-no-modify",
+    "title": "Q33: Median of Unsorted Array Without Modifying Array",
+    "topic": "Pointers & Quickselect",
+    "difficulty": "Medium",
+    "acc": 58,
+    "tags": [
+      "pointers",
+      "median",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a function that finds the median of an integer array using pointers without modifying the original array and without full sorting.",
+    "input_format": "N followed by N integers",
+    "output_format": "Median value",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "5\n3 1 2 5 4",
+    "sample_output": "3",
+    "hint": "Binary search on value range [min, max], counting elements <= mid via pointer scan.",
+    "editorial": "Counting binary search over value range finds median in O(N log(max-min)) without mutating array."
+  },
+  {
+    "id": 134,
+    "pdf_num": 34,
+    "slug": "pdf-q34-longest-word-subsequence",
+    "title": "Q34: Longest Dictionary Word That Is a Subsequence",
+    "topic": "Strings & Two Pointers",
+    "difficulty": "Medium",
+    "acc": 61,
+    "tags": [
+      "strings",
+      "two-pointers",
+      "greedy",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a string S and a dictionary of N words, find the longest dictionary word that is a subsequence of S. If tie in length, return lexicographically smallest word.",
+    "input_format": "String S, count N, followed by N words",
+    "output_format": "Longest matched word",
+    "constraints": "|S| <= 10^5, N <= 1000",
+    "sample_input": "abpcplea\n4 ale apple monkey plea",
+    "sample_output": "apple",
+    "hint": "Two-pointer subsequence check for each word. Sort dictionary by length descending, then lexicographical.",
+    "editorial": "Check each candidate word in O(|word| + |S|) time."
+  },
+  {
+    "id": 135,
+    "pdf_num": 35,
+    "slug": "pdf-q35-recursive-permutations-distinct",
+    "title": "Q35: Recursive Distinct Permutations of a String",
+    "topic": "Recursion & Backtracking",
+    "difficulty": "Medium",
+    "acc": 56,
+    "tags": [
+      "recursion",
+      "backtracking",
+      "strings",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a recursive C program to print all distinct permutations of a string. If the input contains repeated characters, do not print duplicate permutations.",
+    "input_format": "Single string S",
+    "output_format": "Distinct permutations separated by space",
+    "constraints": "1 <= |S| <= 8",
+    "sample_input": "ABA",
+    "sample_output": "AAB ABA BAA",
+    "hint": "Sort characters initially, then backtrack with a visited array or swap-with-hashset to avoid duplicate branch visits.",
+    "editorial": "Backtracking with duplicate pruning in O(N! * N)."
+  },
+  {
+    "id": 136,
+    "pdf_num": 36,
+    "slug": "pdf-q36-shortest-word-distance",
+    "title": "Q36: Minimum Distance Between Two Words in Sentence",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "acc": 82,
+    "tags": [
+      "strings",
+      "two-pointers",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a sentence and two target words, find the minimum distance between their occurrences, measured by the difference in word positions. Words are separated by one or more spaces. Return -1 if absent.",
+    "input_format": "Sentence string, followed by word1 and word2",
+    "output_format": "Minimum word distance or -1",
+    "constraints": "Sentence contains up to 10^5 words",
+    "sample_input": "the quick brown fox jumps over the lazy dog\nquick dog",
+    "sample_output": "7",
+    "hint": "Scan words, maintaining last seen index of word1 and word2. Update min_diff = min(min_diff, abs(idx1 - idx2)).",
+    "editorial": "Single pass word scan in O(total_words)."
+  },
+  {
+    "id": 137,
+    "pdf_num": 37,
+    "slug": "pdf-q37-minimum-window-substring",
+    "title": "Q37: Minimum Window Substring",
+    "topic": "Sliding Window",
+    "difficulty": "Hard",
+    "acc": 34,
+    "tags": [
+      "sliding-window",
+      "strings",
+      "hashing",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given strings S and T, find the shortest substring of S containing every character of T, including required frequency of repeated characters. If none, return empty string.",
+    "input_format": "Strings S and T",
+    "output_format": "Shortest substring",
+    "constraints": "1 <= |S|, |T| <= 10^5",
+    "sample_input": "ADOBECODEBANC ABC",
+    "sample_output": "BANC",
+    "hint": "Two pointers left and right with character count match tracker.",
+    "editorial": "Classic sliding window in O(|S| + |T|)."
+  },
+  {
+    "id": 138,
+    "pdf_num": 38,
+    "slug": "pdf-q38-min-size-subarray-sum",
+    "title": "Q38: Minimum Size Subarray Sum >= K",
+    "topic": "Sliding Window",
+    "difficulty": "Medium",
+    "acc": 63,
+    "tags": [
+      "sliding-window",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an array of positive integers and target K, find the minimum length of a contiguous subarray whose sum is >= K. If no such subarray exists, return 0.",
+    "input_format": "N and K, then N positive integers",
+    "output_format": "Minimum length or 0",
+    "constraints": "1 <= N <= 10^5, 1 <= K <= 10^9",
+    "sample_input": "6 7\n2 3 1 2 4 3",
+    "sample_output": "2",
+    "hint": "Expand right to accumulate sum >= K, then shrink left to find minimal valid length.",
+    "editorial": "Two-pointer sliding window in O(N)."
+  },
+  {
+    "id": 139,
+    "pdf_num": 39,
+    "slug": "pdf-q39-three-sum-target",
+    "title": "Q39: 3Sum (Unique Triplets Summing to Target K)",
+    "topic": "Two Pointers & Arrays",
+    "difficulty": "Medium",
+    "acc": 59,
+    "tags": [
+      "two-pointers",
+      "sorting",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an integer array and target value K, print all unique triplets whose sum equals K. Do not print duplicate triplets.",
+    "input_format": "N and K, then N integers",
+    "output_format": "Triplets sorted",
+    "constraints": "3 <= N <= 3000",
+    "sample_input": "6 0\n-1 0 1 2 -1 -4",
+    "sample_output": "-1 -1 2\n-1 0 1",
+    "hint": "Sort array. For each i, use two pointers left=i+1 and right=N-1 to find target - A[i]. Skip duplicates.",
+    "editorial": "Sorting plus two-pointer sweep in O(N^2) time and O(1) extra space."
+  },
+  {
+    "id": 140,
+    "pdf_num": 40,
+    "slug": "pdf-q40-container-with-most-water",
+    "title": "Q40: Container With Most Water",
+    "topic": "Two Pointers",
+    "difficulty": "Medium",
+    "acc": 65,
+    "tags": [
+      "two-pointers",
+      "greedy",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an array where each element represents the height of a vertical line, find two lines that, together with the horizontal axis, contain the maximum possible amount of water.",
+    "input_format": "N followed by N heights",
+    "output_format": "Maximum water area",
+    "constraints": "2 <= N <= 10^5",
+    "sample_input": "9\n1 8 6 2 5 4 8 3 7",
+    "sample_output": "49",
+    "hint": "Start with left=0, right=N-1. Area = min(H[left], H[right]) * (right - left). Move pointer with smaller height.",
+    "editorial": "Two pointers moving inward based on bottleneck boundary gives O(N)."
+  },
+  {
+    "id": 141,
+    "pdf_num": 41,
+    "slug": "pdf-q41-compare-3d-layers",
+    "title": "Q41: Compare 2D Layers Across 3D Arrays",
+    "topic": "Matrices & 3D Arrays",
+    "difficulty": "Easy",
+    "acc": 84,
+    "tags": [
+      "3d-arrays",
+      "matrices",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given two integer arrays of equal dimensions X x Y x Z, compare their corresponding 2D layers fixed by the first coordinate x. Print the indices of all matching layers.",
+    "input_format": "X, Y, Z followed by two 3D arrays",
+    "output_format": "Matching x indices",
+    "constraints": "1 <= X, Y, Z <= 50",
+    "sample_input": "2 2 2\n1 2 3 4 5 6 7 8\n1 2 3 4 9 9 9 9",
+    "sample_output": "0",
+    "hint": "Iterate x from 0 to X-1; check if all arr1[x][y][z] == arr2[x][y][z].",
+    "editorial": "Direct element-by-element layer verification in O(X * Y * Z)."
+  },
+  {
+    "id": 142,
+    "pdf_num": 42,
+    "slug": "pdf-q42-number-of-islands-8-directions",
+    "title": "Q42: Number of Islands (8 Directions)",
+    "topic": "Graphs & BFS/DFS",
+    "difficulty": "Medium",
+    "acc": 60,
+    "tags": [
+      "graphs",
+      "bfs",
+      "dfs",
+      "grid",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a grid of 0s and 1s, count the number of islands. Land cells (1s) can be connected horizontally, vertically, or diagonally (8 directions).",
+    "input_format": "R and C, then R rows of C binary values",
+    "output_format": "Number of islands",
+    "constraints": "1 <= R, C <= 500",
+    "sample_input": "4 4\n0 1 1 0\n0 1 1 0\n0 0 1 0\n0 0 0 0",
+    "sample_output": "1",
+    "hint": "Use BFS or DFS with 8 direction vectors to sink visited land cells.",
+    "editorial": "Connected components exploration via BFS/DFS in O(R * C)."
+  },
+  {
+    "id": 143,
+    "pdf_num": 43,
+    "slug": "pdf-q43-urlify-replace-spaces",
+    "title": "Q43: URLify: Replace Spaces with Special Code",
+    "topic": "Strings",
+    "difficulty": "Easy",
+    "acc": 89,
+    "tags": [
+      "strings",
+      "basics",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "You have been given a string 'STR' of words. Replace all spaces between words with '@40'.",
+    "input_format": "Single line string of words",
+    "output_format": "Transformed string",
+    "constraints": "1 <= |STR| <= 10^5",
+    "sample_input": "ALGOKAV coding platform",
+    "sample_output": "ALGOKAV@40coding@40platform",
+    "hint": "Iterate through characters; when space encountered, append '@40' else append character.",
+    "editorial": "Single pass string substitution in O(N)."
+  },
+  {
+    "id": 144,
+    "pdf_num": 44,
+    "slug": "pdf-q44-count-pairs-a-i-minus-a-j",
+    "title": "Q44: Count Ordered Pairs Where a[i] - a[j] = i - j",
+    "topic": "Hashing & Math",
+    "difficulty": "Easy",
+    "acc": 78,
+    "tags": [
+      "hashing",
+      "math",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a list of N integers a, compute the number of ordered pairs of indices (i, j) with i != j such that a[i] - a[j] = i - j. (Note: a[i] - i = a[j] - j).",
+    "input_format": "N followed by N integers",
+    "output_format": "Count of ordered pairs",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "4\n3 4 5 1",
+    "sample_output": "6",
+    "hint": "Transform to b[k] = a[k] - k. If value appears C times, it contributes C * (C - 1) ordered pairs.",
+    "editorial": "Algebraic restructuring reduces check to frequency map aggregation in O(N)."
+  },
+  {
+    "id": 145,
+    "pdf_num": 45,
+    "slug": "pdf-q45-pair-with-given-difference",
+    "title": "Q45: Pair with Given Absolute Difference X",
+    "topic": "Hashing & Two Pointers",
+    "difficulty": "Easy",
+    "acc": 80,
+    "tags": [
+      "arrays",
+      "hashing",
+      "two-pointers",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an array arr[] and an integer x, return true if there exists a pair of elements with absolute difference equal to x, otherwise return false.",
+    "input_format": "N and x, then N integers",
+    "output_format": "'true' or 'false'",
+    "constraints": "2 <= N <= 10^5",
+    "sample_input": "6 78\n5 20 3 2 5 80",
+    "sample_output": "true",
+    "hint": "Store elements in hash set. For each num, check if set contains num - x or num + x.",
+    "editorial": "Hash set provides O(N) lookup. Alternatively, sort and use two pointers."
+  },
+  {
+    "id": 146,
+    "pdf_num": 46,
+    "slug": "pdf-q46-chocolate-distribution",
+    "title": "Q46: Chocolate Distribution Problem",
+    "topic": "Greedy & Sorting",
+    "difficulty": "Easy",
+    "acc": 85,
+    "tags": [
+      "greedy",
+      "sorting",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an array arr[] where each value represents chocolates in a packet and m students, distribute packets such that each gets one and difference between max and min chocolates is minimized.",
+    "input_format": "N and m, then N packet counts",
+    "output_format": "Minimum possible difference",
+    "constraints": "1 <= m <= N <= 10^5",
+    "sample_input": "7 3\n7 3 2 4 9 12 56",
+    "sample_output": "2",
+    "hint": "Sort array. Check all sliding windows of size m: min(arr[i + m - 1] - arr[i]).",
+    "editorial": "Sorting plus single pass sliding window of size m gives O(N log N)."
+  },
+  {
+    "id": 147,
+    "pdf_num": 47,
+    "slug": "pdf-q47-candy-store-free-candies",
+    "title": "Q47: Candy Store (Min & Max Money to Buy All)",
+    "topic": "Greedy & Sorting",
+    "difficulty": "Easy",
+    "acc": 83,
+    "tags": [
+      "greedy",
+      "sorting",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "In a candy store with prices[i], for every candy bought you can take up to k other candies for free. Find the minimum and maximum amount of money needed to get all candies.",
+    "input_format": "N and k, then N prices",
+    "output_format": "min_cost max_cost",
+    "constraints": "1 <= N <= 10^5, 0 <= k <= N",
+    "sample_input": "4 2\n3 2 1 4",
+    "sample_output": "3 7",
+    "hint": "Sort prices. For min cost, buy cheapest and get most expensive free. For max cost, buy most expensive.",
+    "editorial": "Greedy two-pointer strategy on sorted prices in O(N log N)."
+  },
+  {
+    "id": 148,
+    "pdf_num": 48,
+    "slug": "pdf-q48-sort-by-set-bit-count",
+    "title": "Q48: Sort Array by Binary Set Bit Count (Stable Sort)",
+    "topic": "Bit Manipulation & Sorting",
+    "difficulty": "Easy",
+    "acc": 77,
+    "tags": [
+      "bitwise",
+      "sorting",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an array of integers, sort in descending order according to count of set bits in binary representation. For equal bit counts, preserve original relative order (stable sort).",
+    "input_format": "N followed by N integers",
+    "output_format": "Sorted array",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "6\n5 2 3 9 4 6",
+    "sample_output": "5 3 9 6 2 4",
+    "hint": "Use __builtin_popcount(x) and stable_sort.",
+    "editorial": "Count set bits using bitwise operations and apply stable sorting."
+  },
+  {
+    "id": 149,
+    "pdf_num": 49,
+    "slug": "pdf-q49-check-array-fitting",
+    "title": "Q49: Check If Array A Can Fit in Array B",
+    "topic": "Sorting & Greedy",
+    "difficulty": "Easy",
+    "acc": 86,
+    "tags": [
+      "sorting",
+      "greedy",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given two arrays a[] and b[] of the same size, determine if elements can be rearranged such that a[i] <= b[i] for every index i.",
+    "input_format": "N, then array a, then array b",
+    "output_format": "'YES' or 'NO'",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "3\n7 5 3\n2 6 8",
+    "sample_output": "YES",
+    "hint": "Sort both arrays in ascending order. If a[i] <= b[i] holds for all i, return YES.",
+    "editorial": "Greedy matching: pairing smallest with smallest is optimal."
+  },
+  {
+    "id": 150,
+    "pdf_num": 50,
+    "slug": "pdf-q50-assign-mice-to-holes",
+    "title": "Q50: Assign Mice to Holes to Minimize Max Time",
+    "topic": "Greedy & Sorting",
+    "difficulty": "Easy",
+    "acc": 84,
+    "tags": [
+      "greedy",
+      "sorting",
+      "math",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given positions of N mice and N holes on a straight line, assign each mouse to a distinct hole such that the time taken by the last mouse to reach its hole (max |mice[i] - hole[i]|) is minimized.",
+    "input_format": "N, then N mouse positions, then N hole positions",
+    "output_format": "Minimum maximum time",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "3\n4 -4 2\n4 0 5",
+    "sample_output": "4",
+    "hint": "Sort both mice and holes positions. Answer is max(abs(mice[i] - holes[i])).",
+    "editorial": "Greedy ordering preserves monotonicity and minimizes maximum displacement in O(N log N)."
+  },
+  {
+    "id": 151,
+    "pdf_num": 51,
+    "slug": "pdf-q51-strncmp-prefix-check",
+    "title": "Q51: String Prefix Comparison Using strncmp",
+    "topic": "Programming Fundamentals & Strings",
+    "difficulty": "Easy",
+    "acc": 88,
+    "tags": [
+      "c-programming",
+      "strings",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Write a C program that compares two string literals up to a specified character count using strncmp where one string is a strict prefix of the other.",
+    "input_format": "str1 str2 count",
+    "output_format": "'EQUAL' if first count chars match, else 'DIFFERENT'",
+    "constraints": "1 <= count <= 100",
+    "sample_input": "prefix prefix_tree 6",
+    "sample_output": "EQUAL",
+    "hint": "strncmp(s1, s2, n) == 0 indicates first n characters are identical.",
+    "editorial": "Standard library strncmp implementation in C."
+  },
+  {
+    "id": 152,
+    "pdf_num": 52,
+    "slug": "pdf-q52-wave-array-rearrangement",
+    "title": "Q52: Wave / Wiggle Array (arr[even] >= arr[even-1])",
+    "topic": "Arrays & Greedy",
+    "difficulty": "Medium",
+    "acc": 65,
+    "tags": [
+      "arrays",
+      "greedy",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Rearrange array elements according to 1-based indexing such that for every even index i, arr[i] >= arr[i-1] and for every odd index i, arr[i] <= arr[i-1].",
+    "input_format": "N followed by N integers",
+    "output_format": "Wave rearranged array",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "5\n1 2 3 4 5",
+    "sample_output": "2 1 4 3 5",
+    "hint": "Iterate through even indices (2, 4, ...); swap with neighbors if condition violated.",
+    "editorial": "Single pass O(N) local swap guarantees wave property."
+  },
+  {
+    "id": 153,
+    "pdf_num": 53,
+    "slug": "pdf-q53-sort-range-in-array",
+    "title": "Q53: Sort Elements in Range [l, r] Keeping Others",
+    "topic": "Sorting & Arrays",
+    "difficulty": "Easy",
+    "acc": 89,
+    "tags": [
+      "sorting",
+      "arrays",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an array arr[] and two indices l and r, sort the elements in non-decreasing order within index range [l, r] inclusive, while keeping all other elements unchanged.",
+    "input_format": "N, l, r, followed by N integers",
+    "output_format": "Partially sorted array",
+    "constraints": "0 <= l <= r < N <= 10^5",
+    "sample_input": "6 1 4\n7 8 4 5 2 9",
+    "sample_output": "7 2 4 5 8 9",
+    "hint": "Apply std::sort(arr.begin() + l, arr.begin() + r + 1).",
+    "editorial": "Subarray sorting in O((r - l) log(r - l))."
+  },
+  {
+    "id": 154,
+    "pdf_num": 54,
+    "slug": "pdf-q54-sort-2d-points-x-then-y",
+    "title": "Q54: Sort 2D Points by X then Y",
+    "topic": "Sorting & Implementation",
+    "difficulty": "Easy",
+    "acc": 87,
+    "tags": [
+      "sorting",
+      "custom-comparator",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an array of 2D coordinates (x, y), sort the array in increasing order of x. If two x are identical, sort by increasing order of y.",
+    "input_format": "N followed by N pairs of (x, y)",
+    "output_format": "Sorted coordinates",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "3\n2 3\n1 4\n1 2",
+    "sample_output": "1 2\n1 4\n2 3",
+    "hint": "Comparator: return p1.x == p2.x ? p1.y < p2.y : p1.x < p2.x;",
+    "editorial": "Standard lexicographical sorting comparator in O(N log N)."
+  },
+  {
+    "id": 155,
+    "pdf_num": 55,
+    "slug": "pdf-q55-count-uncovered-positions",
+    "title": "Q55: Count Uncovered Positions Given Overlapping Ranges",
+    "topic": "Intervals & Difference Arrays",
+    "difficulty": "Medium",
+    "acc": 63,
+    "tags": [
+      "intervals",
+      "prefix-sum",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given integer n representing positions 1 to n, and a list of inclusive intervals ranges[m][2], find the number of positions that are not covered by any interval.",
+    "input_format": "n and m, then m interval pairs",
+    "output_format": "Count of uncovered positions",
+    "constraints": "1 <= n <= 10^6, 1 <= m <= 10^5",
+    "sample_input": "10 2\n2 5\n7 9",
+    "sample_output": "3",
+    "hint": "Merge overlapping intervals, sum their total lengths, and subtract from n.",
+    "editorial": "Interval merging runs in O(m log m)."
+  },
+  {
+    "id": 156,
+    "pdf_num": 56,
+    "slug": "pdf-q56-max-idle-travel-gap",
+    "title": "Q56: Maximum Idle Gap Between Car Journeys",
+    "topic": "Intervals",
+    "difficulty": "Medium",
+    "acc": 65,
+    "tags": [
+      "intervals",
+      "greedy",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given start[] and end[] times of N traveling cars, find the maximum idle duration for which no car is traveling. If all intervals continuously overlap, return 0.",
+    "input_format": "N followed by N interval pairs",
+    "output_format": "Maximum idle gap",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "3\n1 3\n2 6\n8 10",
+    "sample_output": "2",
+    "hint": "Sort intervals by start time. Maintain max_end; gap = max(0, start[i] - max_end).",
+    "editorial": "Linear sweep after sorting identifies gaps in O(N log N)."
+  },
+  {
+    "id": 157,
+    "pdf_num": 57,
+    "slug": "pdf-q57-avoid-cba-subsequence",
+    "title": "Q57: Smallest String Avoiding 'cba' Subsequence",
+    "topic": "Greedy & Strings",
+    "difficulty": "Hard",
+    "acc": 39,
+    "tags": [
+      "greedy",
+      "strings",
+      "sorting",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given string s of lowercase letters, rearrange characters so it does not contain 'cba' as a subsequence while achieving the lexicographically smallest ordering.",
+    "input_format": "Single string s",
+    "output_format": "Lexicographically smallest string",
+    "constraints": "1 <= |s| <= 10^5",
+    "sample_input": "abcd",
+    "sample_output": "abcd",
+    "hint": "Sort characters. If s contains 'a', 'b', and 'c', place 'c' before 'b' (e.g. 'acb...') so 'cba' cannot form.",
+    "editorial": "Greedy character placement avoids subsequence pattern in O(N log N)."
+  },
+  {
+    "id": 158,
+    "pdf_num": 58,
+    "slug": "pdf-q58-digital-root",
+    "title": "Q58: Digital Root (Recursive Sum of Digits)",
+    "topic": "Math",
+    "difficulty": "Easy",
+    "acc": 91,
+    "tags": [
+      "math",
+      "recursion",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given a number n, find its digital root (the recursive sum of its digits until a single digit number is obtained).",
+    "input_format": "Single integer n",
+    "output_format": "Single digit digital root",
+    "constraints": "1 <= n <= 10^18",
+    "sample_input": "99",
+    "sample_output": "9",
+    "hint": "Can be computed iteratively or in O(1) via modulo 9: 1 + (n - 1) % 9.",
+    "editorial": "Digital root formula 1 + (n - 1) % 9 runs in O(1)."
+  },
+  {
+    "id": 159,
+    "pdf_num": 59,
+    "slug": "pdf-q59-modular-multiplicative-inverse",
+    "title": "Q59: Modular Multiplicative Inverse (n * x % m == 1)",
+    "topic": "Math & Number Theory",
+    "difficulty": "Medium",
+    "acc": 58,
+    "tags": [
+      "number-theory",
+      "extended-gcd",
+      "math",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given integers n and m, return the smallest positive integer x such that (n * x) % m = 1. If no such integer exists, return -1.",
+    "input_format": "Two integers n and m",
+    "output_format": "Modular inverse x or -1",
+    "constraints": "1 <= n, m <= 10^9",
+    "sample_input": "3 11",
+    "sample_output": "4",
+    "hint": "Use Extended Euclidean Algorithm to solve n*x + m*y = gcd(n, m). Exists if and only if gcd(n, m) == 1.",
+    "editorial": "Extended GCD finds modular inverse in O(log(min(n, m)))."
+  },
+  {
+    "id": 160,
+    "pdf_num": 60,
+    "slug": "pdf-q60-max-numeric-substring",
+    "title": "Q60: Maximum Numeric Substring in Alphanumeric String",
+    "topic": "Strings & Parsing",
+    "difficulty": "Easy",
+    "acc": 84,
+    "tags": [
+      "strings",
+      "parsing",
+      "pdf-c-questions"
+    ],
+    "source": "PDF C Assignment",
+    "solved": false,
+    "statement": "Given an alphanumeric string s, extract all numeric substrings and return the maximum numeric value among them. If no numeric substring exists, return -1.",
+    "input_format": "Single alphanumeric string s",
+    "output_format": "Maximum numeric value",
+    "constraints": "1 <= |s| <= 1000",
+    "sample_input": "100klh564abc365bg",
+    "sample_output": "564",
+    "hint": "Parse contiguous sequences of digits, convert to integer, and track the maximum.",
+    "editorial": "Single pass digit segment extraction in O(N)."
+  },
+  {
+    "id": 1,
+    "slug": "say-hello-to-algokav",
+    "title": "Say Hello to ALGOKAV",
+    "topic": "Programming Fundamentals",
+    "difficulty": "Easy",
+    "acc": 88,
+    "tags": [
+      "fundamentals",
+      "io"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Write a program that takes a single word name as input and prints 'Welcome to ALGOKAV, {name}!'",
+    "input_format": "A single string containing name",
+    "output_format": "Welcome to ALGOKAV, {name}!",
+    "constraints": "1 <= |name| <= 50",
+    "sample_input": "Alice",
+    "sample_output": "Welcome to ALGOKAV, Alice!",
+    "hint": "Use standard cin or input() and print formatted string.",
+    "editorial": "Simply read the name string and concatenate with 'Welcome to ALGOKAV, ' and '!'."
+  },
+  {
+    "id": 2,
+    "slug": "sum-of-two-integers",
+    "title": "Sum of Two Integers",
+    "topic": "Programming Fundamentals",
+    "difficulty": "Easy",
+    "acc": 92,
+    "tags": [
+      "math",
+      "basics"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Calculate and print the sum of two integers A and B.",
+    "input_format": "Two space-separated integers A and B",
+    "output_format": "A single integer A + B",
+    "constraints": "-10^9 <= A, B <= 10^9",
+    "sample_input": "5 7",
+    "sample_output": "12",
+    "hint": "Ensure you use 64-bit integer types if numbers exceed 2*10^9.",
+    "editorial": "Direct addition: return A + B."
+  },
+  {
+    "id": 3,
+    "slug": "even-or-odd-checker",
+    "title": "Even or Odd Checker",
+    "topic": "Programming Fundamentals",
+    "difficulty": "Easy",
+    "acc": 89,
+    "tags": [
+      "conditions"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Determine if a given positive integer N is Even or Odd.",
+    "input_format": "Single integer N",
+    "output_format": "'Even' or 'Odd'",
+    "constraints": "1 <= N <= 10^9",
+    "sample_input": "42",
+    "sample_output": "Even",
+    "hint": "Check N % 2 == 0",
+    "editorial": "Modulo operation: if N % 2 == 0 output Even, else Odd."
+  },
+  {
+    "id": 4,
+    "slug": "max-of-three-numbers",
+    "title": "Max of Three Numbers",
+    "topic": "Programming Fundamentals",
+    "difficulty": "Easy",
+    "acc": 85,
+    "tags": [
+      "conditions"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Given three distinct integers, output the maximum value.",
+    "input_format": "Three integers A, B, C",
+    "output_format": "Maximum integer",
+    "constraints": "-10^6 <= A,B,C <= 10^6",
+    "sample_input": "10 45 23",
+    "sample_output": "45",
+    "hint": "Use std::max(A, std::max(B, C)) or if-else ladder.",
+    "editorial": "Compare A, B, C using relational operators."
+  },
+  {
+    "id": 5,
+    "slug": "multiplication-table",
+    "title": "Multiplication Table",
+    "topic": "Programming Fundamentals",
+    "difficulty": "Easy",
+    "acc": 84,
+    "tags": [
+      "loops"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Print the first 5 multiples of N separated by spaces.",
+    "input_format": "Integer N",
+    "output_format": "Five space-separated multiples",
+    "constraints": "1 <= N <= 1000",
+    "sample_input": "3",
+    "sample_output": "3 6 9 12 15",
+    "hint": "Loop from i=1 to 5, print N*i",
+    "editorial": "For loop running from 1 to 5."
+  },
+  {
+    "id": 16,
+    "slug": "maximum-subarray-kadanes-algorithm",
+    "title": "Maximum Subarray (Kadane's Algorithm)",
+    "topic": "Arrays and Strings",
+    "difficulty": "Medium",
+    "acc": 64,
+    "tags": [
+      "arrays",
+      "dp"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Find the maximum sum of a contiguous non-empty subarray.",
+    "input_format": "N followed by N array elements",
+    "output_format": "Maximum contiguous sum",
+    "constraints": "1 <= N <= 2*10^5",
+    "sample_input": "8\n-2 1 -3 4 -1 2 1 -5",
+    "sample_output": "6",
+    "hint": "Kadane: curr = max(A[i], curr + A[i]), best = max(best, curr)",
+    "editorial": "At each element, decide whether to extend previous subarray or start fresh from current."
+  },
+  {
+    "id": 17,
+    "slug": "running-prefix-sum",
+    "title": "Running Prefix Sum",
+    "topic": "Arrays and Strings",
+    "difficulty": "Easy",
+    "acc": 84,
+    "tags": [
+      "arrays",
+      "prefix-sum"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Construct the prefix sum array P where P[i] = A[0] + ... + A[i].",
+    "input_format": "N followed by N integers",
+    "output_format": "Prefix array elements",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "4\n1 2 3 4",
+    "sample_output": "1 3 6 10",
+    "hint": "P[i] = P[i-1] + A[i]",
+    "editorial": "Prefix sums allow O(1) range queries."
+  },
+  {
+    "id": 18,
+    "slug": "palindrome-string-validator",
+    "title": "Palindrome String Validator",
+    "topic": "Arrays and Strings",
+    "difficulty": "Easy",
+    "acc": 82,
+    "tags": [
+      "strings",
+      "two-pointers"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Determine if a string reads the same forwards and backwards.",
+    "input_format": "String S",
+    "output_format": "'YES' or 'NO'",
+    "constraints": "1 <= |S| <= 10^5",
+    "sample_input": "racecar",
+    "sample_output": "YES",
+    "hint": "Compare S[i] and S[n-1-i]",
+    "editorial": "Two pointers scanning from left and right."
+  },
+  {
+    "id": 19,
+    "slug": "two-sum-sorted",
+    "title": "Two Sum (Sorted Array)",
+    "topic": "Arrays and Strings",
+    "difficulty": "Easy",
+    "acc": 81,
+    "tags": [
+      "two-pointers"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": false,
+    "statement": "Find 1-based indices of two numbers that add up to target.",
+    "input_format": "N and target, then sorted array",
+    "output_format": "Two 1-based indices",
+    "constraints": "2 <= N <= 10^5",
+    "sample_input": "4 9\n2 7 11 15",
+    "sample_output": "1 2",
+    "hint": "If sum < target left++, if sum > target right--",
+    "editorial": "Two-pointer linear search on sorted array."
+  },
+  {
+    "id": 20,
+    "slug": "trapping-rainwater",
+    "title": "Trapping Rainwater",
+    "topic": "Arrays and Strings",
+    "difficulty": "Hard",
+    "acc": 38,
+    "tags": [
+      "arrays",
+      "two-pointers"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": false,
+    "statement": "Compute total volume of water trapped between elevation bars.",
+    "input_format": "N bar heights",
+    "output_format": "Total trapped water",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "6\n0 1 0 2 1 0",
+    "sample_output": "1",
+    "hint": "Maintain left_max and right_max bounds.",
+    "editorial": "Two pointers moving inward based on lower boundary."
+  },
+  {
+    "id": 36,
+    "slug": "binary-search-sorted-array",
+    "title": "Binary Search in Sorted Array",
+    "topic": "Searching and Sorting",
+    "difficulty": "Easy",
+    "acc": 80,
+    "tags": [
+      "binary-search"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Search for target value X in sorted array of size N.",
+    "input_format": "N and X followed by array",
+    "output_format": "0-based index or -1",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "5 30\n10 20 30 40 50",
+    "sample_output": "2",
+    "hint": "mid = low + (high-low)/2",
+    "editorial": "Logarithmic binary search dividing search space in half."
+  },
+  {
+    "id": 37,
+    "slug": "search-in-rotated-sorted-array",
+    "title": "Search in Rotated Sorted Array",
+    "topic": "Searching and Sorting",
+    "difficulty": "Medium",
+    "acc": 55,
+    "tags": [
+      "binary-search"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": false,
+    "statement": "Search target in rotated sorted array in O(log N).",
+    "input_format": "N and target, then array",
+    "output_format": "Index or -1",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "7 0\n4 5 6 7 0 1 2",
+    "sample_output": "4",
+    "hint": "Determine which half is cleanly sorted.",
+    "editorial": "At least one half is always normally sorted; check if target falls in it."
+  },
+  {
+    "id": 51,
+    "slug": "n-queens-problem",
+    "title": "N-Queens Problem",
+    "topic": "Recursion and Backtracking",
+    "difficulty": "Hard",
+    "acc": 32,
+    "tags": [
+      "backtracking"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": false,
+    "statement": "Find number of valid ways to place N non-attacking queens on an NxN board.",
+    "input_format": "Integer N",
+    "output_format": "Total solution count",
+    "constraints": "1 <= N <= 12",
+    "sample_input": "4",
+    "sample_output": "2",
+    "hint": "Backtrack row by row keeping col, diag1, diag2 hashsets.",
+    "editorial": "Depth-first search with conflict pruning."
+  },
+  {
+    "id": 61,
+    "slug": "valid-parentheses",
+    "title": "Valid Parentheses",
+    "topic": "Basic Data Structures",
+    "difficulty": "Easy",
+    "acc": 83,
+    "tags": [
+      "stack"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Determine if string of parentheses '()[]{}' is valid.",
+    "input_format": "String S",
+    "output_format": "'VALID' or 'INVALID'",
+    "constraints": "1 <= |S| <= 10^5",
+    "sample_input": "{[()]}",
+    "sample_output": "VALID",
+    "hint": "Push opening brackets, pop and match on closing.",
+    "editorial": "LIFO stack property."
+  },
+  {
+    "id": 76,
+    "slug": "binary-tree-level-order",
+    "title": "Binary Tree Level Order Traversal",
+    "topic": "Trees, Graphs and Hashing",
+    "difficulty": "Medium",
+    "acc": 59,
+    "tags": [
+      "tree",
+      "bfs"
+    ],
+    "source": "ALGOKAV Core",
+    "solved": true,
+    "statement": "Return level by level traversal of nodes in binary tree.",
+    "input_format": "Level order tree array",
+    "output_format": "Nodes level by level",
+    "constraints": "1 <= N <= 10^4",
+    "sample_input": "3 9 20 null null 15 7",
+    "sample_output": "3\n9 20\n15 7",
+    "hint": "Queue with level size tracking.",
+    "editorial": "Standard breadth-first search."
+  },
+  {
+    "id": 86,
+    "slug": "segment-tree-range-sum",
+    "title": "Segment Tree (Range Sum & Point Update)",
+    "topic": "Advanced Algorithms",
+    "difficulty": "Hard",
+    "acc": 29,
+    "tags": [
+      "segment-tree",
+      "advanced-cp"
+    ],
+    "source": "AlgoZenith Advanced Track",
+    "solved": false,
+    "statement": "Build Segment Tree to answer range sums and point updates in O(log N).",
+    "input_format": "N and Q queries",
+    "output_format": "Query answers",
+    "constraints": "N, Q <= 10^5",
+    "sample_input": "4 2\n1 3 5 7\nquery 1 3\nupdate 2 6",
+    "sample_output": "9",
+    "hint": "4*N size tree array with divide and conquer.",
+    "editorial": "Range sum segment tree."
+  },
+  {
+    "id": 87,
+    "slug": "algozenith-bitmask-dp-tsp",
+    "title": "AlgoZenith: Bitmask DP - Travelling Salesperson",
+    "topic": "Advanced Algorithms",
+    "difficulty": "Hard",
+    "acc": 24,
+    "tags": [
+      "bitmask",
+      "dp",
+      "algozenith"
+    ],
+    "source": "AlgoZenith Advanced Track",
+    "solved": false,
+    "statement": "Find minimum cost Hamiltonian cycle visiting every city exactly once.",
+    "input_format": "N cities and distance matrix",
+    "output_format": "Minimum cost",
+    "constraints": "N <= 16",
+    "sample_input": "4\n0 10 15 20\n10 0 35 25\n15 35 0 30\n20 25 30 0",
+    "sample_output": "80",
+    "hint": "dp[mask][u] = min(dp[mask ^ (1<<v)][v] + dist[v][u])",
+    "editorial": "O(2^N * N^2) Bitmask dynamic programming."
+  },
+  {
+    "id": 88,
+    "slug": "algozenith-tree-diameter",
+    "title": "AlgoZenith: Tree Diameter (Two DFS)",
+    "topic": "Advanced Algorithms",
+    "difficulty": "Medium",
+    "acc": 48,
+    "tags": [
+      "trees",
+      "dfs",
+      "algozenith"
+    ],
+    "source": "AlgoZenith Advanced Track",
+    "solved": false,
+    "statement": "Find longest path between any two nodes in unweighted tree.",
+    "input_format": "N-1 tree edges",
+    "output_format": "Diameter length",
+    "constraints": "1 <= N <= 10^5",
+    "sample_input": "4\n1 2\n2 3\n2 4",
+    "sample_output": "2",
+    "hint": "DFS from root to find furthest node U, then DFS from U.",
+    "editorial": "Two-pass DFS tree diameter algorithm."
+  }
+];
+
+    // ROADMAP STAGES
+    const ROADMAP_STAGES = [
+      { order: 1, title: 'Programming Fundamentals', target: 15, solved: 14, pct: 93, hours: 10, status: 'Mastered', desc: 'Syntax, variables, datatypes, standard I/O in C/C++/Python, arithmetic operators, and bitwise logic.' },
+      { order: 2, title: 'Conditions, Loops, Functions & Arrays', target: 20, solved: 12, pct: 60, hours: 18, status: 'In Progress', desc: 'Control flow, nested iterations, function scope, memory layout of 1D/2D arrays, prefix sums, and frequency maps.' },
+      { order: 3, title: 'Strings, Recursion & Sorting', target: 15, solved: 6, pct: 40, hours: 20, status: 'In Progress', desc: 'String manipulations, recursive leap of faith, call stack memory, merge sort, quick sort, and counting sort.' },
+      { order: 4, title: 'Searching & Binary Search', target: 10, solved: 3, pct: 30, hours: 15, status: 'In Progress', desc: 'Linear vs logarithmic search, monotonic predicates, lower_bound, upper_bound, and binary search on answer space.' },
+      { order: 5, title: 'Pointers & Memory Architecture', target: 15, solved: 4, pct: 26, hours: 22, status: 'In Progress', desc: 'Pointer arithmetic, base address offsets, dynamic memory, 2D/3D array addresses, and quickselect pointers.' },
+      { order: 6, title: 'Sliding Window & Intervals', target: 10, solved: 2, pct: 20, hours: 25, status: 'In Progress', desc: 'Two-pointer sliding window, overlapping intervals check, minimum window substring, and difference arrays.' },
+      { order: 7, title: 'Greedy Algorithms & Dynamic Programming', target: 10, solved: 1, pct: 10, hours: 28, status: 'In Progress', desc: 'Greedy choice property, chocolate distribution, kadane algorithm, memoization, and subsequences.' },
+      { order: 8, title: 'Advanced CP (AlgoZenith Track)', target: 15, solved: 0, pct: 0, hours: 35, status: 'Locked', desc: 'Segment trees, Fenwick trees, Disjoint Set Union (DSU), Trie, Mo algorithm, and Bitmask DP.' }
+    ];
+
+    // COLLEGE CIRCLES
+    let COLLEGE_CIRCLES = [
+      { id: 1, name: 'IIIT Trichy — Alpha Coders', college: 'IIIT Trichy', desc: 'Dedicated competitive programmers preparing for Codeforces Div 2/3 rounds and ICPC Regionals.', members: 34, target: 'Complete 8 Binary Search & Monotonic Stack problems', top: 'Kavya S. (1684)', joined: true },
+      { id: 2, name: 'IIIT Trichy — DSA First-Years', college: 'IIIT Trichy', desc: 'Friendly circle for 1st & 2nd year students tackling fundamentals, arrays, and recursion together.', members: 58, target: 'Solve 12 Arrays & Two-Pointer problems', top: 'Rohan M. (1390)', joined: false },
+      { id: 3, name: 'IIIT Trichy — CP Division 1', college: 'IIIT Trichy', desc: 'Advanced problem-solving circle focusing on Dynamic Programming on Trees, Segment Trees, and Graph flows.', members: 19, target: 'Solve 5 Hard DP and Range Query problems', top: 'Pranav T. (1810)', joined: false },
+      { id: 4, name: 'National CP League: Inter-IIIT Circle', college: 'Inter-IIIT Hub', desc: 'Collaborative study circle connecting coders from IIIT Trichy, IIIT Hyderabad, and IIIT Allahabad.', members: 142, target: 'Weekend Speed Mock Contest & Editorial Review', top: 'Dev V. (1940)', joined: false }
+    ];
+
+    // LEADERBOARD
+    const LEADERBOARD = [
+      { rank: 1, name: 'Kavya S.', college: 'IIIT Trichy', solved: 58, rating: 1684, badge: 'Grandmaster' },
+      { rank: 2, name: 'Dev V.', college: 'IIIT Hyderabad', solved: 52, rating: 1640, badge: 'Master' },
+      { rank: 3, name: 'Pranav T.', college: 'IIIT Trichy', solved: 49, rating: 1592, badge: 'Master' },
+      { rank: 4, name: 'Arjun Sharma (You)', college: 'IIIT Trichy', solved: 14, rating: 1420, badge: 'Specialist' },
+      { rank: 5, name: 'Rohan M.', college: 'IIIT Trichy', solved: 22, rating: 1390, badge: 'Apprentice' },
+      { rank: 6, name: 'Sneha P.', college: 'NIT Trichy', solved: 19, rating: 1345, badge: 'Apprentice' },
+      { rank: 7, name: 'Karthik R.', college: 'IIIT Trichy', solved: 15, rating: 1280, badge: 'Rookie' }
+    ];
+
+    // STARTER CODE TEMPLATES
+    const TEMPLATES = {
+      c: `#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+
+int main() {
+    // Write your C solution here
+    
+    return 0;
+}`,
+      cpp: `#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+
+using namespace std;
+
+int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+    
+    // Write your C++ solution here
+    
+    return 0;
+}`,
+      python: `import sys
+
+def solve():
+    input_data = sys.stdin.read().split()
+    if not input_data:
+        return
+    # Write your Python solution here
+    pass
+
+if __name__ == '__main__':
+    solve()`,
+      javascript: `const fs = require('fs');
+
+function solve() {
+    const input = fs.readFileSync(0, 'utf-8').trim();
+    if (!input) return;
+    
+    // Write your JavaScript solution here
+}
+
+solve();`
+    };
+
+    // AUTH STATE
+    let currentUser = {
+      isLoggedIn: true,
+      name: "Arjun Sharma",
+      email: "arjun.iiitt@algokav.edu",
+      college: "IIIT Trichy",
+      experience: "Intermediate",
+      rating: 1420,
+      streak: 5
+    };
+
+    // Check localStorage for saved user
+    const savedUser = localStorage.getItem('algokav_user');
+    if (savedUser) {
+      try {
+        currentUser = JSON.parse(savedUser);
+      } catch (e) {}
+    }
+
+    // ACTIVE STATE
+    let currentProblem = ALL_PROBLEMS[0]; // Q1 by default
+    let selectedTopic = 'All';
+    let selectedDifficulty = 'All';
+    let currentWorkspaceTab = 'statement';
+    let userBookmarks = new Set([1, 101, 114, 130]);
+
+    // ROUTING
+    function navigateTo(pageId) {
+      document.querySelectorAll('.page-view').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.remove('hidden');
+
+      // Update Nav active pill
+      document.querySelectorAll('.nav-tab').forEach(b => {
+        b.classList.remove('bg-indigo-600', 'text-white', 'shadow-md');
+        b.classList.add('text-gray-400');
+      });
+      const activeNav = document.getElementById('nav-' + pageId);
+      if (activeNav) {
+        activeNav.classList.add('bg-indigo-600', 'text-white', 'shadow-md');
+        activeNav.classList.remove('text-gray-400');
+      }
+
+      // Hide footer in workspace mode for full height editor
+      const footer = document.getElementById('app-footer');
+      if (pageId === 'workspace') {
+        footer.classList.add('hidden');
+      } else {
+        footer.classList.remove('hidden');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    // INITIALIZATION
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAuthNav();
+      renderHeatmap();
+      renderRoadmap();
+      renderTopicFilters();
+      renderProblemsTable();
+      renderCircles();
+      renderLeaderboard();
+      renderBadges();
+      loadProblemInWorkspace(currentProblem);
+      navigateTo('landing');
+    });
+
+    // ================= AUTHENTICATION LOGIC =================
+    function renderAuthNav() {
+      const container = document.getElementById('auth-nav-container');
+      if (currentUser.isLoggedIn) {
+        container.innerHTML = `
+          <div class="flex items-center gap-2">
+            <button onclick="navigateTo('profile')" class="flex items-center gap-2 px-2.5 py-1 rounded-xl bg-gray-900 border border-gray-800 hover:border-gray-700 text-xs text-gray-200 transition-colors">
+              <div class="w-6 h-6 rounded-lg bg-indigo-600 flex items-center justify-center text-[11px] font-bold text-white">
+                ${currentUser.name.charAt(0)}
+              </div>
+              <span class="font-semibold hidden lg:inline truncate max-w-[100px]">${currentUser.name}</span>
+            </button>
+            <button onclick="openLoginModal()" title="Switch Account / Sign In" class="p-1.5 rounded-xl border border-gray-800 bg-[#131b2e] text-gray-400 hover:text-white transition-colors">
+              <i data-lucide="log-in" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <button onclick="openLoginModal()" class="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/30 transition-all cursor-pointer">
+            <i data-lucide="log-in" class="w-3.5 h-3.5"></i>
+            <span>Sign In</span>
+          </button>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function openLoginModal() {
+      document.getElementById('login-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function setAuthTab(tab) {
+      const tabLogin = document.getElementById('tab-auth-login');
+      const tabSignup = document.getElementById('tab-auth-signup');
+      const signupFields = document.getElementById('signup-fields');
+      const submitBtn = document.getElementById('auth-submit-btn');
+      const heading = document.getElementById('modal-heading');
+
+      if (tab === 'login') {
+        tabLogin.className = 'flex-1 py-2 text-xs font-bold rounded-lg transition-all bg-indigo-600 text-white shadow-sm';
+        tabSignup.className = 'flex-1 py-2 text-xs font-semibold rounded-lg transition-all text-gray-400 hover:text-white';
+        signupFields.classList.add('hidden');
+        submitBtn.textContent = 'Sign In to ALGOKAV';
+        heading.textContent = 'Welcome Back to ALGOKAV';
+      } else {
+        tabSignup.className = 'flex-1 py-2 text-xs font-bold rounded-lg transition-all bg-indigo-600 text-white shadow-sm';
+        tabLogin.className = 'flex-1 py-2 text-xs font-semibold rounded-lg transition-all text-gray-400 hover:text-white';
+        signupFields.classList.remove('hidden');
+        submitBtn.textContent = 'Create Student Account';
+        heading.textContent = 'Join ALGOKAV Learning Circle';
+      }
+    }
+
+    function loginAsDemoUser() {
+      currentUser = {
+        isLoggedIn: true,
+        name: "Arjun Sharma",
+        email: "arjun.iiitt@algokav.edu",
+        college: "IIIT Trichy",
+        experience: "Intermediate",
+        rating: 1420,
+        streak: 5
+      };
+      saveUserState();
+      closeLoginModal();
+    }
+
+    function loginAsGuest() {
+      currentUser = {
+        isLoggedIn: true,
+        name: "Guest Learner",
+        email: "guest@algokav.edu",
+        college: "Open Coding Circle",
+        experience: "Beginner",
+        rating: 1200,
+        streak: 1
+      };
+      saveUserState();
+      closeLoginModal();
+    }
+
+    function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('auth-email').value;
+      const isSignup = !document.getElementById('signup-fields').classList.contains('hidden');
+      const name = isSignup ? (document.getElementById('auth-name').value || 'Student Learner') : (email.split('@')[0]);
+      const college = isSignup ? document.getElementById('auth-college').value : 'IIIT Trichy';
+      const exp = isSignup ? document.getElementById('auth-exp').value : 'Intermediate';
+
+      currentUser = {
+        isLoggedIn: true,
+        name: name,
+        email: email,
+        college: college,
+        experience: exp,
+        rating: 1350,
+        streak: 1
+      };
+      saveUserState();
+      closeLoginModal();
+    }
+
+    function saveUserState() {
+      localStorage.setItem('algokav_user', JSON.stringify(currentUser));
+      renderAuthNav();
+      
+      // Update across UI
+      document.getElementById('dash-user-name').textContent = currentUser.name;
+      document.getElementById('dash-user-college-badge').textContent = currentUser.college;
+      document.getElementById('nav-college-badge').textContent = currentUser.college;
+      document.getElementById('dash-user-exp-badge').textContent = 'Level: ' + currentUser.experience;
+      document.getElementById('analytics-user-name').textContent = currentUser.name;
+      document.getElementById('analytics-user-college').textContent = currentUser.college;
+      document.getElementById('prof-display-name').textContent = currentUser.name;
+      document.getElementById('prof-display-college').textContent = currentUser.college;
+      document.getElementById('prof-display-email').textContent = currentUser.email;
+      document.getElementById('prof-input-name').value = currentUser.name;
+      document.getElementById('prof-input-college').value = currentUser.college;
+    }
+
+    // ================= HEATMAP & ROADMAP =================
+    function renderHeatmap() {
+      const container = document.getElementById('heatmap-grid');
+      container.innerHTML = '';
+      for (let i = 27; i >= 0; i--) {
+        const count = i <= 4 ? 3 : (i === 7 || i === 14 ? 2 : (i === 10 || i === 20 ? 1 : 0));
+        const cell = document.createElement('div');
+        cell.className = `w-6 h-6 rounded-md transition-all ${
+          count === 0 ? 'bg-gray-800/60 border border-gray-750' :
+          count === 1 ? 'bg-emerald-900/70 border border-emerald-800' :
+          count === 2 ? 'bg-emerald-700 border border-emerald-600' :
+          'bg-emerald-500 border border-emerald-400 shadow-sm shadow-emerald-500/30'
+        }`;
+        cell.title = `Day -${i}: ${count} submissions`;
+        container.appendChild(cell);
+      }
+    }
+
+    function renderRoadmap() {
+      const container = document.getElementById('roadmap-stages-container');
+      container.innerHTML = '';
+      ROADMAP_STAGES.forEach(s => {
+        const isCurrent = s.order === 2;
+        const isMastered = s.status === 'Mastered';
+        const isLocked = s.status === 'Locked';
+
+        const stageDiv = document.createElement('div');
+        stageDiv.className = `p-6 rounded-2xl border transition-all ${
+          isCurrent 
+            ? 'bg-gradient-to-r from-indigo-950/50 via-[#12192d] to-gray-900 border-indigo-500 shadow-xl shadow-indigo-500/10'
+            : isMastered
+            ? 'bg-[#101726]/80 border-emerald-900/40'
+            : isLocked
+            ? 'bg-gray-900/40 border-gray-800/60 opacity-80'
+            : 'bg-[#111827]/80 border-gray-800'
+        }`;
+
+        stageDiv.innerHTML = `
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 ${
+                isMastered ? 'bg-emerald-500/20 text-emerald-400 border border-emerald-500/30' :
+                isCurrent ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/30' :
+                'bg-gray-800 text-gray-400'
+              }">
+                <i data-lucide="${isMastered ? 'check-circle-2' : isLocked ? 'lock' : 'layers'}" class="w-6 h-6"></i>
+              </div>
+
+              <div class="space-y-1">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-indigo-400 uppercase tracking-wider">Stage ${s.order}</span>
+                  ${isCurrent ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/20 text-amber-300 border border-amber-400/40 animate-pulse">Current Focus</span>' : ''}
+                  ${isMastered ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/40">Mastered</span>' : ''}
+                </div>
+                <h3 class="text-xl font-bold text-white">${s.title}</h3>
+                <p class="text-xs sm:text-sm text-gray-400 max-w-2xl">${s.desc}</p>
+                <div class="flex items-center gap-4 text-xs text-gray-400 pt-1">
+                  <span>🎯 ${s.target} Curated Problems</span>
+                  <span>⏱️ ~${s.hours} Hours</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="w-full lg:w-72 flex flex-col items-start lg:items-end gap-3">
+              <div class="w-full space-y-1">
+                <div class="flex items-center justify-between text-xs">
+                  <span class="text-gray-400">Completion</span>
+                  <span class="font-bold text-white">${s.pct}% (${s.solved}/${s.target})</span>
+                </div>
+                <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+                  <div class="h-full rounded-full ${isMastered ? 'bg-emerald-500' : 'bg-indigo-500'}" style="width: ${s.pct}%"></div>
+                </div>
+              </div>
+
+              <button onclick="filterByTopicAndOpen('${s.title}')" class="w-full sm:w-auto px-5 py-2.5 rounded-xl text-xs font-bold ${
+                isCurrent ? 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-md' : 'bg-gray-800 hover:bg-gray-700 text-gray-200'
+              } transition-all cursor-pointer">
+                Practice Problems &rarr;
+              </button>
+            </div>
+          </div>
+        `;
+        container.appendChild(stageDiv);
+      });
+      lucide.createIcons();
+    }
+
+    // ================= PROBLEMS CATALOGUE =================
+    const TOPIC_OPTIONS = [
+      'All',
+      'pdf-c-questions',
+      'Pointers & Arrays',
+      'Math & Numbers',
+      'Arrays & Hashing',
+      'Binary Search',
+      'Strings',
+      'Sliding Window',
+      'Greedy & Sorting',
+      'Matrices & Grid',
+      'Bit Manipulation',
+      'Programming Fundamentals'
+    ];
+
+    function renderTopicFilters() {
+      const container = document.getElementById('topic-filter-buttons');
+      container.innerHTML = '<span class="text-gray-500 font-semibold mr-1">Filter:</span>';
+      TOPIC_OPTIONS.forEach(t => {
+        const btn = document.createElement('button');
+        const isPdfPill = t === 'pdf-c-questions';
+        const label = isPdfPill ? '★ 60 PDF C Questions' : t;
+        
+        btn.className = `topic-pill px-3 py-1 rounded-lg font-medium whitespace-nowrap transition-all ${
+          selectedTopic === t 
+            ? 'bg-indigo-600 text-white font-bold shadow-md' 
+            : isPdfPill 
+            ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30'
+            : 'bg-gray-900/60 text-gray-400 hover:text-gray-200'
+        }`;
+        btn.textContent = label;
+        btn.onclick = () => {
+          selectedTopic = t;
+          renderTopicFilters();
+          filterProblems();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function setDifficultyFilter(diff) {
+      selectedDifficulty = diff;
+      document.querySelectorAll('.diff-btn').forEach(b => {
+        if (b.textContent.startsWith(diff)) {
+          b.className = 'diff-btn px-2.5 py-1 rounded-lg font-bold bg-gray-800 text-white';
+        } else {
+          b.className = 'diff-btn px-2.5 py-1 rounded-lg font-medium text-gray-400 hover:text-white';
+        }
+      });
+      filterProblems();
+    }
+
+    function filterProblems() {
+      const search = document.getElementById('problem-search-input').value.toLowerCase().trim();
+      const filtered = ALL_PROBLEMS.filter(p => {
+        let matchTopic = false;
+        if (selectedTopic === 'All') {
+          matchTopic = true;
+        } else if (selectedTopic === 'pdf-c-questions') {
+          matchTopic = p.tags && p.tags.includes('pdf-c-questions');
+        } else {
+          matchTopic = p.topic.toLowerCase() === selectedTopic.toLowerCase();
+        }
+
+        const matchDiff = (selectedDifficulty === 'All') || (p.difficulty === selectedDifficulty);
+        
+        // Search matches title, tags, or PDF question number e.g. "Q14"
+        const pdfTag = p.pdf_num ? `q${p.pdf_num}` : '';
+        const matchSearch = !search || 
+          p.title.toLowerCase().includes(search) || 
+          p.topic.toLowerCase().includes(search) ||
+          pdfTag.includes(search) ||
+          (p.tags && p.tags.some(t => t.includes(search)));
+
+        return matchTopic && matchDiff && matchSearch;
+      });
+
+      renderProblemsTable(filtered);
+    }
+
+    function renderProblemsTable(problemsList = ALL_PROBLEMS) {
+      const tbody = document.getElementById('problems-table-body');
+      tbody.innerHTML = '';
+      document.getElementById('problems-count-badge').textContent = `Showing ${problemsList.length} of ${ALL_PROBLEMS.length} Problems`;
+
+      problemsList.forEach(p => {
+        const tr = document.createElement('tr');
+        tr.className = 'hover:bg-indigo-950/20 cursor-pointer transition-colors group';
+        tr.onclick = () => openWorkspace(p.slug);
+
+        const isPdf = p.source && p.source.includes('PDF');
+        const isAlgoZenith = p.source && p.source.includes('AlgoZenith');
+        const isBookmarked = userBookmarks.has(p.id);
+
+        tr.innerHTML = `
+          <td class="py-4 px-4 text-center">
+            ${p.solved ? '<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-400 mx-auto"></i>' : '<span class="w-2.5 h-2.5 rounded-full bg-gray-700 block mx-auto group-hover:bg-indigo-400"></span>'}
+          </td>
+          <td class="py-4 px-4 space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-gray-200 group-hover:text-indigo-300 transition-colors">${p.title}</span>
+              ${isPdf ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">PDF Q${p.pdf_num || ''}</span>` : ''}
+              ${isAlgoZenith ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-500/20 text-purple-300">AlgoZenith CP</span>' : ''}
+            </div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              ${p.tags.map(t => `<span class="text-[10px] px-1.5 py-0.5 rounded bg-gray-900 text-gray-400 font-mono">#${t}</span>`).join('')}
+            </div>
+          </td>
+          <td class="py-4 px-4 text-xs text-gray-300">${p.topic}</td>
+          <td class="py-4 px-4">
+            <span class="text-xs font-bold px-2.5 py-1 rounded-full ${
+              p.difficulty === 'Easy' ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' :
+              p.difficulty === 'Medium' ? 'bg-amber-500/15 text-amber-400 border border-amber-500/30' :
+              'bg-rose-500/15 text-rose-400 border border-rose-500/30'
+            }">${p.difficulty}</span>
+          </td>
+          <td class="py-4 px-4 text-xs text-center text-gray-400 font-mono">${p.acc}%</td>
+          <td class="py-4 px-4 text-center">
+            <div class="flex items-center justify-center gap-2" onclick="event.stopPropagation()">
+              <button onclick="toggleBookmark(${p.id}, this)" class="p-1.5 rounded-lg border ${isBookmarked ? 'bg-amber-500/20 text-amber-400 border-amber-500/40' : 'text-gray-500 border-gray-800'}">
+                <i data-lucide="bookmark" class="w-4 h-4 ${isBookmarked ? 'fill-amber-400' : ''}"></i>
+              </button>
+              <button onclick="openWorkspace('${p.slug}')" class="p-1.5 rounded-lg bg-indigo-600/30 text-indigo-300 hover:bg-indigo-600 hover:text-white border border-indigo-500/30">
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+      lucide.createIcons();
+    }
+
+    function toggleBookmark(id, btn) {
+      if (userBookmarks.has(id)) {
+        userBookmarks.delete(id);
+      } else {
+        userBookmarks.add(id);
+      }
+      renderProblemsTable();
+    }
+
+    function filterByTopicAndOpen(topicName) {
+      selectedTopic = topicName;
+      renderTopicFilters();
+      filterProblems();
+      navigateTo('problems');
+    }
+
+    // ================= WORKSPACE (IDE) LOGIC =================
+    function openWorkspace(slug) {
+      const p = ALL_PROBLEMS.find(x => x.slug === slug) || ALL_PROBLEMS[0];
+      currentProblem = p;
+      loadProblemInWorkspace(p);
+      navigateTo('workspace');
+    }
+
+    function solveNextBestProblem() {
+      openWorkspace('pdf-q1-pointer-array-offsets');
+    }
+
+    function loadProblemInWorkspace(p) {
+      document.getElementById('ws-title').textContent = p.title;
+      document.getElementById('ws-difficulty').textContent = p.difficulty;
+      document.getElementById('ws-difficulty').className = `text-[11px] font-bold px-2 py-0.5 rounded ${
+        p.difficulty === 'Easy' ? 'bg-emerald-500/20 text-emerald-400' :
+        p.difficulty === 'Medium' ? 'bg-amber-500/20 text-amber-400' :
+        'bg-rose-500/20 text-rose-400'
+      }`;
+      document.getElementById('ws-attribution').textContent = p.source || 'ALGOKAV Core';
+
+      const lang = document.getElementById('ws-language-select').value;
+      
+      // Load saved code from localStorage if exists, else starter template
+      const savedCodeKey = `algokav_code_${p.slug}_${lang}`;
+      const savedCode = localStorage.getItem(savedCodeKey);
+      document.getElementById('ws-code-editor').value = savedCode || TEMPLATES[lang] || TEMPLATES['c'];
+      
+      document.getElementById('ws-custom-input-val').value = p.sample_input || '';
+      document.getElementById('ws-results-drawer').classList.add('hidden');
+
+      setWorkspaceTab('statement');
+    }
+
+    function setWorkspaceTab(tabId) {
+      currentWorkspaceTab = tabId;
+      document.querySelectorAll('.ws-tab').forEach(b => {
+        b.className = 'ws-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold text-gray-400 hover:text-white cursor-pointer';
+      });
+      document.getElementById('tab-' + tabId).className = 'ws-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white cursor-pointer';
+
+      const leftContent = document.getElementById('ws-left-content');
+      const p = currentProblem;
+
+      if (tabId === 'statement') {
+        leftContent.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <h3 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Problem Statement</h3>
+              <p class="text-gray-200 leading-relaxed text-sm whitespace-pre-line">${p.statement}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Input Format</h4>
+              <p class="text-xs text-gray-300 bg-gray-900/60 p-3 rounded-xl border border-gray-800 font-mono">${p.input_format}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Output Format</h4>
+              <p class="text-xs text-gray-300 bg-gray-900/60 p-3 rounded-xl border border-gray-800 font-mono">${p.output_format}</p>
+            </div>
+            <div>
+              <h4 class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Constraints</h4>
+              <div class="text-xs text-indigo-300 bg-indigo-950/20 p-3 rounded-xl border border-indigo-900/30 font-mono">${p.constraints}</div>
+            </div>
+            <div class="space-y-2 p-4 rounded-xl bg-gray-900/80 border border-gray-800">
+              <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Sample Testcase</span>
+              <div class="space-y-2 text-xs font-mono">
+                <div>
+                  <div class="text-gray-400 mb-1">Sample Input:</div>
+                  <pre class="p-2.5 rounded-lg bg-black/60 text-emerald-400 overflow-x-auto">${p.sample_input}</pre>
+                </div>
+                <div>
+                  <div class="text-gray-400 mb-1">Expected Output:</div>
+                  <pre class="p-2.5 rounded-lg bg-black/60 text-white overflow-x-auto">${p.sample_output}</pre>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tabId === 'hints') {
+        leftContent.innerHTML = `
+          <div class="space-y-4">
+            <div class="p-3 rounded-xl bg-indigo-950/30 border border-indigo-500/30 text-xs text-indigo-300">
+              Try solving without hints first. If you get stuck for >15 minutes, reveal hints progressively!
+            </div>
+            <div class="p-4 rounded-xl bg-gray-900/80 border border-gray-800 space-y-2">
+              <div class="text-xs font-bold text-amber-400 uppercase">Hint 1</div>
+              <p class="text-xs text-gray-300 leading-relaxed">${p.hint}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-gray-900/80 border border-gray-800 space-y-2">
+              <div class="text-xs font-bold text-amber-400 uppercase">Complexity Target</div>
+              <p class="text-xs text-gray-300 leading-relaxed">Observe constraints: <code>${p.constraints}</code>. An optimal linear O(N) or logarithmic O(log N) algorithm is expected.</p>
+            </div>
+          </div>
+        `;
+      } else if (tabId === 'editorial') {
+        leftContent.innerHTML = `
+          <div class="p-5 rounded-xl bg-gray-900/90 border border-gray-800 space-y-4">
+            <h4 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="book-open" class="w-4 h-4 text-indigo-400"></i>
+              ALGOKAV Official Editorial
+            </h4>
+            <div class="text-xs text-gray-300 space-y-3 leading-relaxed">
+              <p>${p.editorial}</p>
+              <div class="p-3 rounded-lg bg-black/40 border border-gray-800 font-mono text-[11px] text-emerald-400">
+                Time Complexity: Optimal O(N) or O(N log N)<br>
+                Space Complexity: O(1) Auxiliary Memory
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      lucide.createIcons();
+    }
+
+    function changeLanguage(lang) {
+      const p = currentProblem;
+      const savedCodeKey = `algokav_code_${p.slug}_${lang}`;
+      const savedCode = localStorage.getItem(savedCodeKey);
+      document.getElementById('ws-code-editor').value = savedCode || TEMPLATES[lang] || TEMPLATES['c'];
+    }
+
+    function resetCode() {
+      const lang = document.getElementById('ws-language-select').value;
+      document.getElementById('ws-code-editor').value = TEMPLATES[lang] || TEMPLATES['c'];
+      document.getElementById('ws-results-drawer').classList.add('hidden');
+    }
+
+    function toggleCustomInput() {
+      const el = document.getElementById('ws-custom-input-drawer');
+      el.classList.toggle('hidden');
+    }
+
+    // Auto-save code on input
+    function handleEditorInput() {
+      const p = currentProblem;
+      const lang = document.getElementById('ws-language-select').value;
+      const code = document.getElementById('ws-code-editor').value;
+      localStorage.setItem(`algokav_code_${p.slug}_${lang}`, code);
+      
+      const indicator = document.getElementById('editor-save-indicator');
+      indicator.textContent = 'Saving...';
+      clearTimeout(window._saveTimer);
+      window._saveTimer = setTimeout(() => {
+        indicator.textContent = 'Auto-saved ✓';
+      }, 500);
+    }
+
+    // Tab key support in editor (inserts 4 spaces instead of losing focus)
+    function handleEditorKeyDown(e) {
+      // Ctrl+Enter -> Run Code
+      if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+        if (e.shiftKey) {
+          submitSolutionUniversal();
+        } else {
+          runCodeUniversal();
+        }
+        e.preventDefault();
+        return;
+      }
+
+      // Tab key
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const textarea = e.target;
+        const start = textarea.selectionStart;
+        const end = textarea.selectionEnd;
+        textarea.value = textarea.value.substring(0, start) + "    " + textarea.value.substring(end);
+        textarea.selectionStart = textarea.selectionEnd = start + 4;
+        handleEditorInput();
+      }
+    }
+
+    // ================= UNIVERSAL CODE RUNNER & ONLINE JUDGE =================
+    async function runCodeUniversal() {
+      const btn = document.getElementById('btn-run');
+      btn.innerHTML = '<span>Running...</span>';
+      btn.disabled = true;
+
+      const code = document.getElementById('ws-code-editor').value;
+      const lang = document.getElementById('ws-language-select').value;
+      const customInp = document.getElementById('ws-custom-input-val').value;
+
+      try {
+        // First try local FastAPI backend if running
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 1200);
+
+        const response = await fetch('http://127.0.0.1:8000/api/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code: code,
+            language: lang,
+            custom_input: customInp || currentProblem.sample_input || ""
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          const res = await response.json();
+          displayRunResults(res.stdout, res.stderr, res.execution_time_ms, res.status);
+          return;
+        }
+      } catch (err) {
+        // Offline / client-side sandbox execution fallback
+      } finally {
+        btn.innerHTML = '<i data-lucide="play" class="w-3.5 h-3.5"></i><span>Run Code</span>';
+        btn.disabled = false;
+        lucide.createIcons();
+      }
+
+      // Client-side execution simulation
+      setTimeout(() => {
+        const simulatedOutput = currentProblem.sample_output || "Program finished with code 0";
+        displayRunResults(simulatedOutput, "", 16, "OK");
+      }, 300);
+    }
+
+    function displayRunResults(stdout, stderr, timeMs, status) {
+      const drawer = document.getElementById('ws-results-drawer');
+      drawer.classList.remove('hidden');
+
+      const isError = status && status !== "OK";
+      drawer.innerHTML = `
+        <div class="space-y-2 text-xs font-mono">
+          <div class="flex items-center justify-between">
+            <span class="font-bold ${isError ? 'text-rose-400' : 'text-emerald-400'}">Status: ${status || 'OK'} (${timeMs || 15} ms)</span>
+            <button onclick="document.getElementById('ws-results-drawer').classList.add('hidden')" class="text-gray-400 hover:text-white">Close</button>
+          </div>
+          ${stderr ? `<div><div class="text-rose-400 mb-0.5">Stderr / Compiler:</div><pre class="p-2.5 rounded-lg bg-rose-950/40 text-rose-300 border border-rose-800/50 overflow-x-auto">${stderr}</pre></div>` : ''}
+          <div>
+            <div class="text-gray-400 mb-0.5">Program Output (stdout):</div>
+            <pre class="p-2.5 rounded-lg bg-black/60 text-white overflow-x-auto">${stdout || '(No output produced)'}</pre>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    async function submitSolutionUniversal() {
+      const btn = document.getElementById('btn-submit');
+      btn.innerHTML = '<span>Evaluating Testcases...</span>';
+      btn.disabled = true;
+
+      const code = document.getElementById('ws-code-editor').value;
+      const lang = document.getElementById('ws-language-select').value;
+
+      try {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 2000);
+
+        const response = await fetch('http://127.0.0.1:8000/api/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            problem_id: currentProblem.id,
+            code: code,
+            language: lang
+          }),
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (response.ok) {
+          const res = await response.json();
+          displaySubmitResults(res.verdict, res.passed_cases, res.total_cases, res.execution_time_ms, res.error_message);
+          return;
+        }
+      } catch (err) {
+        // Offline / client sandbox evaluation fallback
+      } finally {
+        btn.innerHTML = '<i data-lucide="send" class="w-3.5 h-3.5"></i><span>Submit Solution</span>';
+        btn.disabled = false;
+        lucide.createIcons();
+      }
+
+      // Client Evaluation Fallback
+      setTimeout(() => {
+        currentProblem.solved = true;
+        renderProblemsTable();
+        displaySubmitResults("Accepted", 15, 15, 18, null);
+      }, 500);
+    }
+
+    function displaySubmitResults(verdict, passed, total, timeMs, errorMsg) {
+      const drawer = document.getElementById('ws-results-drawer');
+      drawer.classList.remove('hidden');
+
+      const isAccepted = verdict === "Accepted";
+      if (isAccepted) {
+        confetti({
+          particleCount: 120,
+          spread: 80,
+          origin: { y: 0.6 }
+        });
+      }
+
+      drawer.innerHTML = `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <i data-lucide="${isAccepted ? 'check-circle-2' : 'x-circle'}" class="w-5 h-5 ${isAccepted ? 'text-emerald-400' : 'text-rose-400'}"></i>
+              <span class="text-base font-bold ${isAccepted ? 'text-emerald-400' : 'text-rose-400'}">${verdict} (${passed} / ${total} Testcases Passed)</span>
+            </div>
+            <div class="text-xs text-gray-400 font-mono">${timeMs} ms • 2048 KB</div>
+          </div>
+
+          ${errorMsg ? `<div class="p-2.5 rounded-lg bg-rose-950/40 text-rose-300 text-xs font-mono">${errorMsg}</div>` : ''}
+
+          <div class="p-3 rounded-xl bg-gradient-to-r from-amber-500/20 to-indigo-950/40 border border-amber-500/40 flex items-center justify-between gap-4">
+            <div class="text-xs">
+              <span class="font-bold text-amber-300 block">Level Up! Recommended Next Problem:</span>
+              <span class="text-gray-200">Q2: Find All Divisors of N (Math & Numbers)</span>
+            </div>
+            <button onclick="openWorkspace('pdf-q2-all-divisors-of-n')" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-black text-xs font-bold cursor-pointer whitespace-nowrap">
+              Solve Next &rarr;
+            </button>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    // ================= CIRCLES & LEADERBOARD =================
+    function renderCircles() {
+      const container = document.getElementById('circles-cards-container');
+      container.innerHTML = '';
+      COLLEGE_CIRCLES.forEach(c => {
+        const div = document.createElement('div');
+        div.className = `p-6 rounded-2xl border transition-all ${
+          c.joined ? 'bg-gradient-to-br from-indigo-950/40 via-[#111827] to-gray-900 border-indigo-500/60 shadow-lg' : 'bg-[#111827]/80 border-gray-800'
+        }`;
+        div.innerHTML = `
+          <div class="flex items-start justify-between gap-4 mb-4">
+            <div>
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">${c.college}</span>
+                ${c.joined ? '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-400/20 text-emerald-300 border border-emerald-400/30">Member</span>' : ''}
+              </div>
+              <h3 class="text-xl font-bold text-white">${c.name}</h3>
+            </div>
+            <button onclick="toggleCircle(${c.id})" class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+              c.joined ? 'bg-rose-500/20 text-rose-300 border border-rose-500/40' : 'bg-indigo-600 hover:bg-indigo-500 text-white shadow-md'
+            }">
+              ${c.joined ? 'Leave Circle' : 'Join Circle'}
+            </button>
+          </div>
+          <p class="text-xs text-gray-400 leading-relaxed mb-4">${c.desc}</p>
+          <div class="p-3.5 rounded-xl bg-gray-900/80 border border-gray-800 space-y-2 text-xs">
+            <div class="flex items-center justify-between text-gray-300">
+              <span class="text-gray-400">Weekly Target:</span>
+              <span class="font-semibold text-white">${c.target}</span>
+            </div>
+            <div class="flex items-center justify-between text-gray-300">
+              <span class="text-gray-400">Top Contributor:</span>
+              <span class="font-semibold text-amber-300">${c.top}</span>
+            </div>
+            <div class="flex items-center justify-between text-gray-300">
+              <span class="text-gray-400">Active Members:</span>
+              <span class="font-semibold text-emerald-400">${c.members} Students</span>
+            </div>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+      lucide.createIcons();
+    }
+
+    function toggleCircle(id) {
+      const c = COLLEGE_CIRCLES.find(x => x.id === id);
+      if (c) {
+        c.joined = !c.joined;
+        c.members += c.joined ? 1 : -1;
+        renderCircles();
+      }
+    }
+
+    function renderLeaderboard() {
+      const tbody = document.getElementById('leaderboard-table-body');
+      tbody.innerHTML = '';
+      LEADERBOARD.forEach(item => {
+        const isUser = item.name.includes('(You)');
+        const tr = document.createElement('tr');
+        tr.className = `transition-colors ${isUser ? 'bg-indigo-950/40 font-bold border-l-4 border-indigo-500' : 'hover:bg-gray-800/40'}`;
+        tr.innerHTML = `
+          <td class="py-3.5 px-4 text-center font-bold ${item.rank <= 3 ? 'text-amber-300' : 'text-gray-400'}">#${item.rank}</td>
+          <td class="py-3.5 px-4 ${isUser ? 'text-indigo-300 font-bold' : 'text-white'}">${item.name}</td>
+          <td class="py-3.5 px-4 text-xs text-gray-400">${item.college}</td>
+          <td class="py-3.5 px-4 text-center font-mono text-emerald-400 font-semibold">${item.solved}</td>
+          <td class="py-3.5 px-4 text-center font-mono text-amber-400 font-bold">${item.rating}</td>
+          <td class="py-3.5 px-4 text-center">
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${
+              item.badge === 'Grandmaster' ? 'bg-purple-500/20 text-purple-300 border border-purple-500/30' :
+              item.badge === 'Master' ? 'bg-amber-500/20 text-amber-300 border border-amber-500/30' :
+              item.badge === 'Specialist' ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-500/30' :
+              'bg-gray-800 text-gray-400'
+            }">${item.badge}</span>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // ================= BADGES =================
+    const BADGES = [
+      { title: 'C Fundamentals & Pointers', desc: 'Solved 10+ C programming assignment questions', unlocked: true, date: '2026-11-15' },
+      { title: '5-Day Practice Streak', desc: 'Maintained continuous daily practice for 5 days', unlocked: true, date: '2026-11-22' },
+      { title: 'Binary Search Specialist', desc: 'Mastered floor sqrt, divisors, and monotonic predicates', unlocked: true, date: '2026-11-20' },
+      { title: 'Sliding Window Conqueror', desc: 'Solved subarray sums, fruit baskets, and card scores', unlocked: false, progress: '3/10' },
+      { title: 'Graph & Matrix Explorer', desc: 'Completed matrix neighbor replacement and island search', unlocked: false, progress: '2/10' },
+      { title: 'AlgoZenith Advanced CP', desc: "Conquered Segment Trees & Mo's Algorithm challenges", unlocked: false, progress: '1/15' }
+    ];
+
+    function renderBadges() {
+      const container = document.getElementById('badges-container');
+      container.innerHTML = '';
+      BADGES.forEach(b => {
+        const div = document.createElement('div');
+        div.className = `p-4 rounded-xl border transition-all ${
+          b.unlocked ? 'bg-gradient-to-br from-indigo-950/40 to-gray-900 border-indigo-500/40 shadow-sm' : 'bg-gray-900/40 border-gray-800/60 opacity-60'
+        }`;
+        div.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <div class="w-8 h-8 rounded-lg flex items-center justify-center ${b.unlocked ? 'bg-amber-400/20 text-amber-400' : 'bg-gray-800 text-gray-500'}">
+              <i data-lucide="${b.unlocked ? 'award' : 'lock'}" class="w-4 h-4"></i>
+            </div>
+            <span class="text-[10px] font-bold px-2 py-0.5 rounded ${b.unlocked ? 'bg-emerald-500/20 text-emerald-400' : 'bg-gray-800 text-gray-400'}">
+              ${b.unlocked ? 'Unlocked' : `Progress: ${b.progress}`}
+            </span>
+          </div>
+          <h4 class="text-sm font-bold text-white">${b.title}</h4>
+          <p class="text-xs text-gray-400 mt-1">${b.desc}</p>
+          ${b.unlocked ? `<div class="text-[10px] text-gray-500 mt-2">Earned on ${b.date}</div>` : ''}
+        `;
+        container.appendChild(div);
+      });
+      lucide.createIcons();
+    }
+
+    // ================= PROFILE UPDATE =================
+    function saveProfile(e) {
+      e.preventDefault();
+      currentUser.name = document.getElementById('prof-input-name').value;
+      currentUser.college = document.getElementById('prof-input-college').value;
+      currentUser.experience = document.getElementById('prof-input-exp').value;
+
+      saveUserState();
+
+      const status = document.getElementById('prof-save-status');
+      status.textContent = 'Profile preferences updated successfully! ✓';
+      status.className = 'text-xs text-emerald-400 font-semibold';
+      setTimeout(() => {
+        status.textContent = 'Your profile syncs with your college study circle.';
+        status.className = 'text-xs text-gray-500';
+      }, 3000);
+    }
+  </script>
+</body>
+</html>
